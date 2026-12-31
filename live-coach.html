@@ -273,6 +273,52 @@
   .send-reserve{margin-top:12px}
   .send-reserve .btn{width:100%}
 
+  /* ---------- resumo e pontuação do atendimento ---------- */
+  .report-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+  .report-head .controls{margin-top:0}
+  .report-empty{color:var(--muted);line-height:1.6;margin:12px 0 0;font-size:15px}
+  .report-score{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:16px;
+    background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .report-pct{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(54px,9vw,76px);line-height:.95;letter-spacing:-.03em;min-width:150px}
+  .report-pct small{font-size:.42em;color:var(--faint)}
+  .report-pct.good{color:#4ade80}.report-pct.regular{color:var(--yellow2)}.report-pct.bad{color:#ff9d94}
+  .report-verdict{flex:1;min-width:230px}
+  .report-verdict b{font-family:Archivo,sans-serif;font-size:clamp(20px,3.4vw,27px);display:block;line-height:1.2}
+  .report-verdict p{color:var(--muted);line-height:1.55;margin:7px 0 0;font-size:14.5px}
+  .report-bar{height:15px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}
+  .report-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f97316 38%,var(--yellow) 62%,var(--green) 88%);transition:width .5s ease}
+  .report-scale{display:flex;justify-content:space-between;color:var(--faint);font-size:12px;font-weight:800;margin-top:6px}
+  .report-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .report h3{font-size:15px;font-family:Archivo,sans-serif;margin:20px 0 8px;letter-spacing:-.01em}
+  .report-list{margin:0;padding-left:20px;line-height:1.6;color:var(--muted);font-size:14.5px}
+  .report-list b{color:var(--ink)}
+  .report-list .quote-snip{display:block;color:var(--faint);font-style:italic;font-size:13px}
+  .doubt-status{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+    border-radius:999px;padding:3px 10px;margin-left:7px;vertical-align:1px;white-space:nowrap}
+  .doubt-status.ok{background:rgba(34,197,94,.2);color:#9fe8b8;border:1px solid rgba(34,197,94,.5)}
+  .doubt-status.mid{background:rgba(255,194,28,.16);color:var(--yellow2);border:1px solid rgba(255,194,28,.5)}
+  .doubt-status.open{background:rgba(255,107,94,.16);color:#ffb3ab;border:1px solid rgba(255,107,94,.55)}
+  .criteria{display:grid;gap:10px;margin-top:6px}
+  .criterion{background:rgba(3,17,36,.45);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .criterion-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+  .criterion-head b{font-size:15px}
+  .criterion-head .pts{font-family:Archivo,sans-serif;font-weight:900;font-size:17px}
+  .criterion-head .pts small{color:var(--faint);font-size:12.5px}
+  .criterion-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:9px 0}
+  .criterion-bar i{display:block;height:100%;border-radius:999px;background:var(--yellow)}
+  .criterion-bar i.full{background:var(--green)}
+  .criterion-bar i.low{background:var(--red)}
+  .criterion p{margin:4px 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .criterion p b{color:var(--ink)}
+  .report-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.report-cols{grid-template-columns:1fr}.report-pct{min-width:0}}
+  .report-next{margin-top:16px;background:rgba(255,194,28,.1);border:1px solid rgba(255,194,28,.4);
+    border-radius:14px;padding:14px;line-height:1.55;font-size:14.5px}
+  .report-next b{display:block;color:var(--yellow2);margin-bottom:4px}
+  .report-next p{margin:0}
+  .report-alert{margin-top:14px;background:rgba(255,107,94,.14);border:1px solid rgba(255,107,94,.6);
+    border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px}
+
   .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translate(-50%,16px);background:#0b2a52;border:1px solid rgba(255,194,28,.55);color:var(--ink);
     border-radius:999px;padding:12px 20px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;
@@ -374,10 +420,26 @@
         </div>
       </section>
 
+      <section class="card report" id="reportCard" aria-label="Resumo e pontuação do atendimento">
+        <div class="report-head">
+          <div>
+            <h2 id="reportTitle" tabindex="-1">Resumo e pontuação do atendimento</h2>
+            <p class="hint" style="margin-bottom:0">Ao encerrar a sessão, aqui aparece o resumo do atendimento: o que o cliente estava buscando, se as dúvidas dele foram sanadas, em quais etapas o corretor poderia ter avançado mais e a pontuação das técnicas. O resumo vai junto no envio para o CRM.</p>
+          </div>
+          <div class="controls">
+            <button type="button" class="btn primary" id="btnReport">Gerar resumo agora</button>
+            <button type="button" class="btn" id="btnCopyReport" disabled>Copiar resumo</button>
+          </div>
+        </div>
+        <div id="reportBody" aria-live="polite">
+          <p class="report-empty">Nenhum resumo gerado ainda. Conduza o atendimento com a escuta ligada — ou digite as falas — e aperte <b>Encerrar sessão</b>: o resumo e a pontuação são gerados na hora, a partir do que foi falado na conversa. Você também pode gerar antes, para conferir no meio do atendimento.</p>
+        </div>
+      </section>
+
       <section class="card" id="sessionCard" aria-label="Enviar sessão para o CRM">
         <h2>Ao encerrar: enviar para o CRM</h2>
         <ol class="send-steps">
-          <li><span class="n" aria-hidden="true">1</span><span>Toque no <b>botão verde grande</b> abaixo. Ele <b>copia a sessão completa sozinho</b> e <b>abre o Muse</b>.</span></li>
+          <li><span class="n" aria-hidden="true">1</span><span>Toque no <b>botão verde grande</b> abaixo. Ele <b>copia a sessão completa sozinho</b> — com o <b>resumo e a pontuação do atendimento</b> — e <b>abre o Muse</b>.</span></li>
           <li><span class="n" aria-hidden="true">2</span><span>No chat do Muse, <b>cole</b> (segure o dedo e toque em <b>Colar</b>, ou aperte <b>Ctrl+V</b>) e <b>envie</b>.</span></li>
           <li><span class="n" aria-hidden="true">3</span><span>Pronto: o <b>Rafa lança no CRM</b>, na ficha do lead, e reinicia o follow-up.</span></li>
         </ol>
@@ -480,6 +542,7 @@
           <li><b>Avise o cliente</b> que o atendimento pode ser transcrito para registro — transparência gera confiança.</li>
           <li><b>Melhor no Chrome ou Edge</b> do computador, que são os navegadores com reconhecimento de voz em português.</li>
           <li>Valores da sugestão são só o padrão: <b>parcela a partir de R$ 599</b> e <b>subsídio de até R$ 105 mil</b>, sempre sujeito à análise.</li>
+          <li>Ao apertar <b>Encerrar sessão</b>, o <b>resumo e a pontuação do atendimento</b> aparecem na tela: o que o cliente buscava, dúvidas sanadas ou em aberto, nota por etapa e onde dava para avançar mais. Serve para você e para avaliar o atendimento de um colaborador.</li>
         </ul>
       </section>
     </div>
@@ -1205,7 +1268,10 @@
     renderCalibStatus(); updateLiveWho();
     toast("Perfis de voz apagados deste navegador.");
   });
-  $("leadName").addEventListener("input", function(){ updateSpeakerLabels(); });
+  $("leadName").addEventListener("input", function(){
+    updateSpeakerLabels();
+    if(reportGenerated) renderReport();
+  });
 
   /* ============ fatos deste cliente, extraídos das falas dele ============ */
   function parseMoney(raw){
@@ -1233,7 +1299,12 @@
     if(/tenho fgts|meu fgts/.test(joined) && !/nao tenho fgts|sem fgts/.test(joined)) facts.fgts = "tem FGTS";
     else if(/nao tenho fgts|sem fgts/.test(joined)) facts.fgts = "sem FGTS";
     m = joined.match(/(aguas lindas|ceilandia|taguatinga|samambaia|aguas claras|brasilia|gama|recanto|brazlandia)/);
-    if(m) facts.cidade = m[1].replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+    if(m){
+      var cityNames = { "aguas lindas":"Águas Lindas", "ceilandia":"Ceilândia",
+        "taguatinga":"Taguatinga", "samambaia":"Samambaia", "aguas claras":"Águas Claras",
+        "brasilia":"Brasília", "gama":"Gama", "recanto":"Recanto das Emas", "brazlandia":"Brazlândia" };
+      facts.cidade = cityNames[m[1]] || m[1];
+    }
     m = joined.match(/(\d+|um|dois|duas|tres|quatro)\s*filhos?/);
     if(m) facts.filhos = (WORD_NUM[m[1]] || m[1]) + " filho(s)";
     else if(/meus filhos|minha filha|meu filho|criancas/.test(joined)) facts.filhos = "tem filhos";
@@ -1510,6 +1581,7 @@
       suggest(entry.text, "fala do cliente");
     }
     renderTemperature();
+    if(reportGenerated) renderReport();
     toast("Trecho agora é de " + speakerLabel(entry.speaker) +
       (entry.center ? " — e o perfil de voz aprendeu com ele." : "."));
   }
@@ -1544,6 +1616,7 @@
       renderTemperature();
       if(autoSuggest) suggest(text, "fala do cliente");
     }
+    if(reportGenerated) renderReport();
     refreshButtons();
   }
 
@@ -1820,12 +1893,14 @@
     if(!calibrating && !testing) stopMicAnalysis();
     stopTimer();
     renderTemperature();
-    setStatus("", "Sessão encerrada — toque em Enviar sessão para o CRM");
+    reportGenerated = true;
+    renderReport();
+    setStatus("", "Sessão encerrada — resumo pronto, depois envie para o CRM");
     refreshButtons();
     $("btnSendCrm").classList.add("ready");
-    toast("Sessão encerrada. Toque no botão verde Enviar sessão para o CRM.");
-    $("sessionCard").scrollIntoView({behavior:"smooth", block:"center"});
-    setTimeout(function(){ $("btnSendCrm").focus({preventScroll:true}); }, 650);
+    toast("Sessão encerrada. Resumo e pontuação prontos — confira e depois toque em Enviar sessão para o CRM.");
+    $("reportCard").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(function(){ $("reportTitle").focus({preventScroll:true}); }, 650);
   }
   $("btnListen").addEventListener("click", function(){
     if(listening && !paused) pauseListening(); else startListening();
@@ -1860,6 +1935,7 @@
     $("leadName").value = ""; $("leadPhone").value = "";
     $("manualText").value = "";
     redisplayLastSuggestion();
+    resetReport();
     hideError();
     $("sendConfirm").hidden = true;
     $("sendConfirm").classList.remove("fail");
@@ -1903,6 +1979,650 @@
   $("btnManual").addEventListener("click", manualSubmit);
   $("manualText").addEventListener("keydown", function(ev){
     if(ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) manualSubmit();
+  });
+
+  /* ============ resumo e pontuação do atendimento ============
+     Gerado ao encerrar (ou sob demanda) só a partir do que foi registrado:
+     falas do cliente (o que ele busca, dúvidas), falas do corretor
+     (técnicas usadas) e a ordem da conversa (se a dúvida foi respondida
+     depois de levantada e se o cliente avançou ou voltou ao ponto).
+     Etapa sem base na conversa não é pontuada — a porcentagem sai sobre
+     as etapas avaliáveis, e conversa curta sai marcada como provisória. */
+  var reportGenerated = false;
+  var DOUBT_RESPONSE_CUES = {
+    "negativado": /negativ|restric|regulariz|nome|divida|serasa|spc|limpar/,
+    "banco-negou": /motivo|negativa|banco|analise|reprov/,
+    "ja-tem-imovel": /imovel no.*nome|subsidio|titular|conferir.*situacao/,
+    "sem-entrada": /entrada|subsidio|fgts|guardado/,
+    "fgts": /fgts|entrada|saldo/,
+    "autonomo": /autonom|comprov|movimentacao|pix|conta|renda|organizar/,
+    "renda-baixa": /renda|familia|subsidio|faixa|somar/,
+    "parcela-alta": /parcela|aluguel|simulacao|cabe|599/,
+    "aluguel-barato": /aluguel|anos|patrimonio|parcela|volta/,
+    "mora-com-familia": /privacidade|espaco|independencia|parcela|familia|canto/,
+    "financiamento-longo": /prazo|amortiz|parcela|aluguel|anos/,
+    "medo-perder-emprego": /folga|reserva|emprego|confortavel|banco|parcela/,
+    "conjuge": /esposa|marido|conversar|familia|horario|decid|tres/,
+    "vou-pensar": /o que falta|ponto|parcela|entrada|localizacao|retorno|simulacao|pesando/,
+    "medo-golpe": /creci|contrato|documento|processo|banco|identificacao|etapa/,
+    "subsidio-duvida": /subsidio|105|cheque moradia|renda|analise/,
+    "casa-nao-apto": /casa|quintal|privacidade|espaco|apartamento/,
+    "quartos-tamanho": /quartos|espaco|familia|moram|tamanho/,
+    "longe-trabalho": /trajeto|tempo|trabalho|distancia|visita|onibus|perto/,
+    "inseguranca": /bairro|rua|seguranca|visitar|vizinhanca|entorno/,
+    "taxa-condominio": /condominio|parcela|total|mes|custo/,
+    "planta-obra": /obra|prazo|entrega|contrato|pronto|planta|garantia/,
+    "outro-corretor": /comparar|conta completa|entrada|subsidio|simulacao|anuncio|papel/,
+    "nao-quer-ligacao": /whatsapp|mensagem|por aqui|simulacao|seu ritmo/,
+    "por-que-agora": /subsidio|aluguel|simulacao|esperar|agora|meses/,
+    "documentos": /documento|lista|simulacao|papel|comprovante/
+  };
+  function anyMatch(text, patterns){
+    return patterns.some(function(rx){ return rx.test(text); });
+  }
+  function evidenceSnippet(speaker, patterns){
+    for(var i = 0; i < entries.length; i++){
+      if(entries[i].speaker === speaker && anyMatch(normalize(entries[i].text), patterns))
+        return snippetOf(entries[i].text);
+    }
+    return "";
+  }
+  function chk(label, points, done, evidence, advance, scoreOverride){
+    return { label:label, points:points, done:!!done, evidence:evidence || "",
+      advance:advance || "",
+      score:scoreOverride !== undefined ? scoreOverride : (done ? points : 0) };
+  }
+  function makeCriterion(id, title, checks, applicable){
+    var max = checks.reduce(function(a,c){ return a + c.points; }, 0);
+    var score = checks.reduce(function(a,c){ return a + c.score; }, 0);
+    return { id:id, title:title, checks:checks, applicable:applicable !== false,
+      max:max, score:score, pct:max ? score / max : 0,
+      missing:checks.filter(function(c){ return !c.done; }) };
+  }
+  function computeReport(){
+    var t = computeTemperature();
+    var facts = t.facts;
+    var robEntries = entries.filter(function(e){ return e.speaker === "robson"; });
+    var cliEntries = entries.filter(function(e){ return e.speaker === "cliente"; });
+    var robText = normalize(robEntries.map(function(e){ return e.text; }).join(" \n "));
+    var cliText = normalize(cliEntries.map(function(e){ return e.text; }).join(" \n "));
+    function words(list){
+      return list.reduce(function(a,e){ return a + e.text.trim().split(/\s+/).filter(Boolean).length; }, 0);
+    }
+    var robWords = words(robEntries), cliWords = words(cliEntries);
+    var questions = robEntries.filter(function(e){
+      return /\?/.test(e.text) ||
+        /\b(quanto|qual|quais|onde|quando|como voce|voce paga|voce trabalha|voce tem|voce mora|me fala|me conta)\b/.test(normalize(e.text));
+    }).length;
+
+    /* ----- dúvidas do cliente: sanada, tratada, parcial ou em aberto ----- */
+    var doubtMap = {}, doubtOrder = [];
+    entries.forEach(function(e, idx){
+      if(e.speaker !== "cliente") return;
+      /* varre a biblioteca inteira: uma fala pode trazer 2-3 dúvidas juntas
+         (ex.: sem entrada + nome sujo + vou pensar) e todas entram no resumo */
+      LIB.filter(function(item){
+        return item.patterns && item.patterns.some(function(rx){
+          return rx.test(normalize(e.text));
+        });
+      }).forEach(function(item){
+        if(!item || item.id === "qualificacao" || item.id === "interesse") return;
+        var nt = normalize(e.text);
+        if(item.id === "fgts" &&
+           !/posso usar|como.*fgts|quanto.*fgts|saldo|usar.*fgts|fgts.*entrada|duvida/.test(nt) &&
+           !(nt.indexOf("fgts") !== -1 && /\?/.test(e.text))) return;
+        if(item.id === "documentos" &&
+           !/documento|papelada|comprovante|o que precisa|quais papeis|preciso (mandar|levar|juntar)/.test(nt)) return;
+        if(!doubtMap[item.id]){
+          doubtMap[item.id] = { item:item, occurrences:[], quote:snippetOf(e.text) };
+          doubtOrder.push(item.id);
+        }
+        doubtMap[item.id].occurrences.push(idx);
+      });
+    });
+    var positiveRx = /gostei|pode mandar|vamos fazer|vamos em frente|quero sim|combinado|fechado|me interessa|pode simular|quero visitar|quero conhecer|quero avancar|pode avancar/;
+    var doubts = doubtOrder.map(function(id){
+      var rec = doubtMap[id], item = rec.item;
+      var lastIdx = rec.occurrences[rec.occurrences.length - 1];
+      var after = entries.slice(lastIdx + 1);
+      var robAfter = after.filter(function(e){ return e.speaker === "robson"; });
+      var cue = DOUBT_RESPONSE_CUES[id] || /simulacao|entendi|me fala|me conta/;
+      var relevant = robAfter.filter(function(e){ return cue.test(normalize(e.text)); })[0] || null;
+      var positive = after.some(function(e){
+        return e.speaker === "cliente" && positiveRx.test(normalize(e.text));
+      });
+      var status, statusLabel, value;
+      if(relevant && positive){
+        status = "sanada"; value = 1;
+        statusLabel = "Sanada — cliente avançou depois da resposta";
+      } else if(relevant){
+        status = "tratada"; value = 0.8;
+        statusLabel = "Tratada — respondeu ao ponto, aguardando confirmação do cliente";
+      } else if(rec.occurrences.length > 1){
+        status = "repetida"; value = 0.25;
+        statusLabel = "Em aberto — cliente voltou a esse ponto";
+      } else if(robAfter.length){
+        status = "parcial"; value = 0.45;
+        statusLabel = "Parcial — respondeu, mas o ponto central não apareceu na resposta";
+      } else {
+        status = "sem-resposta"; value = 0;
+        statusLabel = "Em aberto — sem resposta registrada depois da dúvida";
+      }
+      return { id:id, label:item.label, spin:item.spin, action:item.next, quote:rec.quote,
+        status:status, statusLabel:statusLabel, value:value, scored:true,
+        response:relevant ? snippetOf(relevant.text)
+          : (robAfter.length ? snippetOf(robAfter[0].text) : "") };
+    });
+    tempExtraTexts.forEach(function(label){
+      var item = LIB.filter(function(x){ return x.label === label; })[0];
+      if(item && item.id !== "interesse" && !doubtMap[item.id]){
+        doubts.push({ id:item.id, label:item.label, spin:item.spin, action:item.next,
+          quote:"(objeção tocada na tela, sem fala do cliente registrada)",
+          status:"sem-registro", value:0, scored:false, response:"",
+          statusLabel:"Sem fala registrada — não pontuada" });
+      }
+    });
+    var scoredDoubts = doubts.filter(function(d){ return d.scored; });
+
+    /* ----- o que o cliente estava buscando ----- */
+    var seeking = [];
+    function seek(cond, text){ if(cond && seeking.indexOf(text) === -1) seeking.push(text); }
+    seek(/sair do aluguel|casa propria|quero (comprar|minha casa|um imovel)/.test(cliText),
+      "Sair do aluguel e ter a casa própria");
+    seek(/simula|faz a conta|quanto fica|quanto seria/.test(cliText),
+      "Ver a simulação e saber quanto ficaria para ele");
+    seek(/quero (visitar|conhecer)|podemos visitar|agenda.*visita/.test(cliText),
+      "Visitar / conhecer o imóvel pessoalmente");
+    seek(/como funciona|quero saber mais|me explica|tenho interesse/.test(cliText),
+      "Entender como funciona antes de decidir");
+    seek(/quero casa|nao quero apartamento|prefiro casa|quintal/.test(cliText),
+      "Casa (não apartamento) — quintal, privacidade ou espaço");
+    seek(/tres quartos|3 quartos|dois quartos.*(pouco|pequeno)|quarto pras criancas/.test(cliText),
+      "Espaço / quartos suficientes para a família");
+    seek(!!facts.cidade, "Região citada por ele: " + (facts.cidade || ""));
+    seek(/longe do trabalho|muito longe|br ?070|transito/.test(cliText),
+      "Não ficar longe do trabalho — trajeto é um critério dele");
+    seek(facts.urgencia, "Resolver a moradia com urgência: precisa sair do imóvel atual");
+    seek(/esse ano|em \d+ meses|quero mudar (logo|rapido|esse)|urgente/.test(cliText),
+      "Mudar em prazo curto (prazo citado por ele)");
+    seek(/sem entrada|nao tenho entrada|quanto.*entrada/.test(cliText),
+      "Um caminho sem entrada guardada, ou com entrada que caiba");
+    seek(/fgts|fundo de garantia/.test(cliText), "Usar o FGTS a favor dele na compra");
+    seek(/105 mil|subsidio|cheque moradia/.test(cliText),
+      "Confirmar o subsídio (até R$ 105 mil, sujeito à análise) no caso dele");
+    seek(facts.moradia, "Ter o canto da família, saindo da casa de parente");
+    seek(facts.restricao, "Um caminho mesmo com o nome negativado");
+    if(!seeking.length && cliEntries.length)
+      seeking.push("Ainda não ficou claro na conversa o que ele busca — objetivo, prazo e preferência não apareceram nas falas dele.");
+    if(!cliEntries.length)
+      seeking.push("Sem falas do cliente registradas — não dá para dizer o que ele estava buscando.");
+
+    /* ----- técnicas do corretor, etapa por etapa ----- */
+    var riskyRx = /garanto.*aprov|aprovacao garantida|100% aprovado|aprovado com certeza|sem analise|garantia de aprovacao|subsidio garantido/;
+    var riskyPromise = riskyRx.test(robText);
+    var empathyRx = [/entendi/, /faz sentido/, /obrigado por/, /fica tranquilo/, /sem pressao/,
+      /sem compromisso/, /preocupacao.*(justa|legitima)/, /voce esta certo/, /respeito/, /justo/];
+    var criteria = [];
+
+    criteria.push(makeCriterion("abertura", "Abertura e confiança", [
+      chk("Abriu com saudação / rapport", 3,
+        anyMatch(robText, [/\b(ola|oi|bom dia|boa tarde|boa noite|tudo bem|fala ai)\b/]),
+        evidenceSnippet("robson", [/\b(ola|oi|bom dia|boa tarde|boa noite|tudo bem|fala ai)\b/]),
+        "Abrir se apresentando e criando rapport antes de perguntar valores."),
+      chk("Se identificou como corretor (nome / CRECI)", 3,
+        anyMatch(robText, [/robson/, /creci/, /corretor de imoveis/, /sou (o|a) .*corretor/]),
+        evidenceSnippet("robson", [/robson/, /creci/, /corretor/]),
+        "Se identificar com nome e CRECI — é o que separa corretor de promessa de internet."),
+      chk("Acolheu o cliente (empatia, sem pressão)", 2,
+        anyMatch(robText, empathyRx),
+        evidenceSnippet("robson", empathyRx),
+        "Acolher antes de responder: “entendi”, “faz sentido”, “sem compromisso”."),
+      chk("Transparência nos números (sujeito à análise, sem promessa)", 2,
+        !riskyPromise && anyMatch(robText, [/sujeito a analise/, /sem compromisso/, /sem chute/,
+          /nao vou te (iludir|prometer)/, /etapa por etapa/, /sem promessa/]),
+        riskyPromise ? "Apareceu promessa de aprovação/garantia na fala do corretor."
+          : evidenceSnippet("robson", [/sujeito a analise/, /sem compromisso/, /sem chute/]),
+        "Deixar claro que parcela e subsídio são sujeito à análise, sem prometer aprovação.")
+    ]));
+
+    criteria.push(makeCriterion("situacao", "Qualificação — SPIN Situação", [
+      chk("Aluguel / moradia atual levantados", 5,
+        !!(facts.aluguel || facts.moradia) ||
+          anyMatch(robText, [/quanto.*aluguel/, /paga.*aluguel/, /mora de aluguel/, /onde voce mora/, /mora com/]),
+        facts.aluguel ? "Cliente paga " + moneyBR(facts.aluguel) + " de aluguel."
+          : evidenceSnippet("robson", [/aluguel/, /onde voce mora/, /mora com/]),
+        "Perguntar quanto paga de aluguel hoje e como mora — sem isso não há comparação com a parcela."),
+      chk("Cidade / bairro / onde trabalha", 3,
+        !!facts.cidade || anyMatch(robText, [/qual bairro/, /qual cidade/, /onde.*(mora|trabalha)/]),
+        facts.cidade ? "Cidade citada: " + facts.cidade + "."
+          : evidenceSnippet("robson", [/bairro/, /cidade/, /onde/]),
+        "Perguntar em qual bairro mora e onde trabalha, para filtrar localização."),
+      chk("CLT ou autônomo identificado", 4,
+        !!facts.trabalho || anyMatch(robText, [/carteira assinada/, /\bclt\b/, /autonomo/]),
+        facts.trabalho ? "Trabalho: " + facts.trabalho + "."
+          : evidenceSnippet("robson", [/carteira assinada/, /autonomo/, /\bclt\b/]),
+        "Perguntar se trabalha de carteira assinada ou é autônomo — muda a comprovação de renda."),
+      chk("FGTS levantado", 3,
+        !!facts.fgts || /fgts|fundo de garantia/.test(robText),
+        facts.fgts ? facts.fgts + "." : evidenceSnippet("robson", [/fgts/, /fundo de garantia/]),
+        "Perguntar se tem FGTS e o saldo aproximado — pode compor a entrada."),
+      chk("Renda da família levantada", 5,
+        !!facts.renda || anyMatch(robText, [/renda/, /quanto.*ganha/, /salario/, /entra por mes/]),
+        facts.renda ? "Renda citada: " + moneyBR(facts.renda) + "."
+          : evidenceSnippet("robson", [/renda/, /ganha/, /salario/]),
+        "Levantar a renda da família toda — é ela que define faixa e subsídio.")
+    ]));
+
+    var stageP = t.stages[1], stageN = t.stages[3];
+    criteria.push(makeCriterion("problema", "SPIN Problema — a dor do cliente", [
+      chk("Perguntou o que pesa na moradia atual", 6,
+        anyMatch(robText, [/o que.*pesa/, /o que.*preocupa/, /mais.*incomoda/, /o que.*aperta/,
+          /qual.*dificuldade/, /o que.*muda.*(pra|para) voce/]),
+        evidenceSnippet("robson", [/pesa/, /preocupa/, /incomoda/, /aperta/]),
+        "Perguntar o que mais pesa hoje: valor do aluguel, espaço, distância ou segurança."),
+      chk("Explorou a dor específica (espaço, distância, segurança, reajuste)", 5,
+        anyMatch(robText, [/espaco/, /privacidade/, /distancia/, /longe/, /seguranca/, /reajuste/,
+          /aluguel.*(subiu|aumentou)/, /familia apertada/, /trajeto/]),
+        evidenceSnippet("robson", [/espaco/, /privacidade/, /distancia/, /seguranca/, /reajuste/, /trajeto/]),
+        "Aprofundar a dor concreta dele antes de apresentar imóvel ou valor."),
+      chk("Problema do cliente identificado na conversa", 4,
+        stageP.done || scoredDoubts.length > 0,
+        stageP.done ? stageP.found.map(function(s){ return s.label; }).join(" · ")
+          : (scoredDoubts.length ? "Objeção nomeada: " + scoredDoubts[0].label + "." : ""),
+        "Fazer o cliente nomear o problema — sem dor nomeada, a solução não tem peso.")
+    ]));
+
+    criteria.push(makeCriterion("implicacao", "SPIN Implicação — custo de continuar como está", [
+      chk("Mostrou o custo do aluguel no tempo", 6,
+        anyMatch(robText, [/anos.*aluguel/, /aluguel.*anos/, /dinheiro.*(volta|perdido|jogado)/,
+          /nao volta/, /todo mes.*aluguel/, /somar.*aluguel/, /ja pagou.*aluguel/]),
+        evidenceSnippet("robson", [/anos/, /volta/, /todo mes/, /somar/]),
+        "Somar com ele quanto o aluguel já custou e custa por ano — dinheiro que não volta."),
+      chk("Mostrou a consequência de esperar / continuar", 5,
+        anyMatch(robText, [/se continuar/, /daqui a/, /futuro/, /reajuste/, /dono.*(pedir|vender)/,
+          /esperar.*(custa|perde)/, /nunca.*(casa|propria)/, /planos da.*familia/]),
+        evidenceSnippet("robson", [/se continuar/, /daqui a/, /reajuste/, /esperar/]),
+        "Perguntar o que muda nos planos da família se continuar pagando aluguel por mais anos."),
+      chk("Comparou aluguel com parcela / patrimônio", 4,
+        anyMatch(robText, [/patrimonio/, /constroi/, /que e seu/, /parcela.*aluguel/, /aluguel.*parcela/,
+          /vira.*(seu|patrimonio)/]),
+        evidenceSnippet("robson", [/patrimonio/, /constroi/, /parcela/]),
+        "Comparar o aluguel atual com a parcela a partir de R$ 599, sujeito à análise: uma constrói patrimônio, o outro não volta.")
+    ]));
+
+    var solucaoRx = [/simula/, /subsidio/, /parcela a partir/, /cheque moradia/, /105 mil/, /599/];
+    var solucaoDone = anyMatch(robText, solucaoRx);
+    criteria.push(makeCriterion("necessidade", "SPIN Necessidade — solução apresentada", [
+      chk("Apresentou simulação / subsídio / parcela", 5, solucaoDone,
+        evidenceSnippet("robson", solucaoRx),
+        "Apresentar a simulação do caso dele: parcela a partir de R$ 599 e subsídio de até R$ 105 mil, sujeito à análise."),
+      chk("Conectou a solução com o que ele busca", 5,
+        solucaoDone && anyMatch(robText, [/casa/, /apartamento/, /quartos/, /quintal/, /perto do trabalho/,
+          /privacidade/, /espaco/]),
+        evidenceSnippet("robson", [/casa/, /apartamento/, /quartos/, /quintal/, /privacidade/, /espaco/]),
+        "Ligar a solução ao que ele pediu (casa, quartos, bairro, família), não só ao valor."),
+      chk("Levantou desejo / prazo de mudar", 5,
+        stageN.done || anyMatch(robText, [/em quanto tempo/, /quando.*mudar/, /prazo/,
+          /gostaria de estar/, /se a simulacao/, /voce avancaria/, /faz sentido.*avancar/]),
+        stageN.done ? stageN.found.map(function(s){ return s.label; }).join(" · ")
+          : evidenceSnippet("robson", [/quanto tempo/, /prazo/, /mudar/]),
+        "Perguntar em quanto tempo ele quer estar na casa própria se a conta couber.")
+    ]));
+
+    if(scoredDoubts.length){
+      var avgValue = scoredDoubts.reduce(function(a,d){ return a + d.value; }, 0) / scoredDoubts.length;
+      var acolheuCount = 0;
+      scoredDoubts.forEach(function(d){
+        if(d.response && (anyMatch(normalize(d.response), empathyRx) || /\?/.test(d.response))) acolheuCount++;
+      });
+      var anySanada = scoredDoubts.some(function(d){ return d.status === "sanada"; });
+      var anyTratada = scoredDoubts.some(function(d){ return d.status === "tratada"; });
+      criteria.push(makeCriterion("objecoes", "Dúvidas e objeções tratadas", [
+        chk("Respondeu ao ponto central das dúvidas", 10, avgValue >= 0.75,
+          scoredDoubts.map(function(d){ return d.label + ": " + d.status; }).join(" · "),
+          "Responder ao ponto central de cada dúvida levantada, não só contornar.",
+          Math.round(avgValue * 10)),
+        chk("Acolheu e fez pergunta de avanço ao responder", 3,
+          acolheuCount === scoredDoubts.length,
+          acolheuCount + " de " + scoredDoubts.length + " resposta(s) com acolhimento ou pergunta.",
+          "Ao responder objeção, acolher e devolver uma pergunta que avance a conversa.",
+          Math.round(acolheuCount / scoredDoubts.length * 3)),
+        chk("Cliente avançou depois da resposta", 2, anySanada,
+          anySanada ? "Cliente deu sinal de avanço depois da resposta."
+            : anyTratada ? "Respondeu ao ponto, mas o cliente ainda não confirmou."
+            : "Nenhum sinal de avanço do cliente depois das dúvidas.",
+          "Confirmar se a dúvida caiu: “isso responde sua preocupação? Podemos avançar?”",
+          anySanada ? 2 : anyTratada ? 1 : 0)
+      ]));
+    } else {
+      criteria.push(makeCriterion("objecoes", "Dúvidas e objeções tratadas", [
+        chk("Nenhuma dúvida/objeção registrada nesta conversa", 15, false,
+          "Etapa não pontuada: o cliente não levantou dúvida registrada.",
+          "Provocar as dúvidas: “o que mais te preocupa nesse passo?”")
+      ], false));
+    }
+
+    criteria.push(makeCriterion("fechamento", "Fechamento e próximo passo", [
+      chk("Propôs um próximo passo concreto", 4,
+        anyMatch(robText, [/agendar.*visita/, /agenda.*visita/, /montar.*simulacao/, /monto.*simulacao/,
+          /te mando/, /me manda/, /documento/, /conversar.*(tres|familia|esposa|marido)/, /proximo passo/]),
+        evidenceSnippet("robson", [/visita/, /simulacao/, /te mando/, /documento/, /proximo passo/]),
+        "Fechar com próximo passo concreto: simulação feita, visita ou conversa com quem decide."),
+      chk("Definiu ou pediu dia, hora ou canal do retorno", 4,
+        anyMatch(robText, [/qual dia/, /que horas/, /horario/, /amanha/, /segunda/, /terca/, /quarta/,
+          /quinta/, /sexta/, /sabado/, /whatsapp/, /te chamo/, /retorno/]),
+        evidenceSnippet("robson", [/qual dia/, /horario/, /amanha/, /whatsapp/, /te chamo/, /retorno/]),
+        "Sair da conversa com dia e hora marcados — retorno em aberto esfria o lead."),
+      chk("Buscou a confirmação do cliente", 2,
+        anyMatch(robText, [/combinado/, /pode ser/, /fica bom/, /confirmado/, /fechado/, /pode avancar/]),
+        evidenceSnippet("robson", [/combinado/, /pode ser/, /fica bom/, /confirmado/]),
+        "Confirmar o combinado com o cliente antes de encerrar.")
+    ]));
+
+    var applicable = criteria.filter(function(c){ return c.applicable; });
+    var totalScore = applicable.reduce(function(a,c){ return a + c.score; }, 0);
+    var totalMax = applicable.reduce(function(a,c){ return a + c.max; }, 0);
+    var eligible = robEntries.length > 0;
+    var pct = eligible && totalMax ? Math.round(totalScore / totalMax * 100) : null;
+    var provisional = eligible && (entries.length < 4 || robWords < 40 || !cliEntries.length);
+    var classification, verdict;
+    if(pct === null){
+      classification = "Sem base para pontuar";
+      verdict = entries.length
+        ? "Não há fala do corretor registrada nesta sessão, então não dá para avaliar as técnicas. Registre os dois lados da conversa (viva-voz) e gere o resumo de novo."
+        : "Nenhuma fala registrada nesta sessão. Conduza o atendimento com a escuta ligada, ou digite as falas, e gere o resumo ao encerrar.";
+    } else if(pct >= 85){
+      classification = "Excelente";
+      verdict = "Atendimento completo: qualificou, tratou as dúvidas e fechou o próximo passo.";
+    } else if(pct >= 70){
+      classification = "Bom";
+      verdict = "Avançou bem nas técnicas, com pontos a fechar para não perder o lead.";
+    } else if(pct >= 55){
+      classification = "Regular";
+      verdict = "Usou parte das técnicas, mas etapas importantes ficaram abertas — dava para avançar mais.";
+    } else if(pct >= 40){
+      classification = "Insuficiente";
+      verdict = "Etapas importantes não foram trabalhadas e dúvidas ficaram sem resposta completa.";
+    } else {
+      classification = "Muito insuficiente";
+      verdict = "O corretor não conseguiu sanar as dúvidas nem avançar nas etapas do atendimento.";
+    }
+    if(provisional && pct !== null)
+      verdict += " Pontuação provisória: conversa curta ou com pouco registro dos dois lados.";
+
+    var strengths = [];
+    applicable.forEach(function(c){
+      if(c.pct >= 0.8){
+        var ev = c.checks.filter(function(x){ return x.done && x.evidence; })[0];
+        strengths.push(c.title + " (" + c.score + "/" + c.max + ")" +
+          (ev ? " — " + ev.label.toLowerCase() + "." : "."));
+      }
+    });
+    if(scoredDoubts.some(function(d){ return d.status === "sanada"; }))
+      strengths.push("Dúvida sanada com avanço do cliente depois da resposta.");
+    if(questions >= 3)
+      strengths.push("Conduziu com perguntas (" + questions + " pergunta(s) do corretor registradas), em vez de só apresentar.");
+    if(!strengths.length)
+      strengths.push("Nenhum ponto forte claro nesta conversa ainda — começar pela qualificação completa.");
+
+    var advances = [];
+    if(riskyPromise)
+      advances.push({ p:100, text:"Corrigir a promessa: apareceu garantia de aprovação/subsídio na fala. Número é sempre sujeito à análise — promessa quebra confiança e pode virar problema." });
+    scoredDoubts.forEach(function(d, i){
+      if(d.status === "sem-resposta" || d.status === "parcial" || d.status === "repetida")
+        advances.push({ p:90 - i, text:"Resolver a dúvida “" + d.label + "” (" + d.statusLabel.toLowerCase() + "): " + d.action });
+    });
+    applicable.forEach(function(c){
+      if(c.id === "objecoes") return;
+      c.missing.forEach(function(m){
+        if(m.advance) advances.push({ p:m.points * 4, text:m.advance });
+      });
+    });
+    if(cliEntries.length && robWords > 140 && robWords > cliWords * 3)
+      advances.push({ p:30, text:"Falar menos e perguntar mais: o corretor falou cerca de " +
+        Math.round(robWords / Math.max(1, robWords + cliWords) * 100) +
+        "% das palavras registradas. Quem nomeia a dor é o cliente." });
+    if(robEntries.length && questions === 0)
+      advances.push({ p:35, text:"Fazer perguntas de qualificação — nenhuma pergunta do corretor foi registrada nesta conversa." });
+    advances.sort(function(a,b){ return b.p - a.p; });
+    var advanceTexts = [];
+    advances.forEach(function(a){
+      if(advanceTexts.indexOf(a.text) === -1 && advanceTexts.length < 5) advanceTexts.push(a.text);
+    });
+    if(!advanceTexts.length)
+      advanceTexts.push("Manter o padrão e confirmar o próximo passo com data — atendimento completo nesta conversa.");
+
+    return {
+      eligible:eligible, provisional:provisional, pct:pct, classification:classification,
+      verdict:verdict, totalScore:totalScore, totalMax:totalMax,
+      seeking:seeking, factsChips:factChips(facts), doubts:doubts,
+      criteria:criteria, strengths:strengths.slice(0, 5), advances:advanceTexts,
+      riskyPromise:riskyPromise, temperature:t,
+      stats:{ robEntries:robEntries.length, cliEntries:cliEntries.length,
+        robWords:robWords, cliWords:cliWords, questions:questions, duration:elapsed() }
+    };
+  }
+  function reportTextLines(r){
+    var lines = [];
+    lines.push("RESUMO DO ATENDIMENTO E PONTUAÇÃO DO CORRETOR (Live Coach):");
+    if(r.pct === null){
+      lines.push("Pontuação: sem base para pontuar — " + r.verdict);
+    } else {
+      lines.push("Pontuação das técnicas: " + r.pct + "% — " + r.classification +
+        " (" + r.totalScore + "/" + r.totalMax + " pontos nas etapas avaliáveis nesta conversa" +
+        (r.provisional ? "; provisória, conversa curta ou pouco registro" : "") + "). " + r.verdict);
+    }
+    lines.push("O que o cliente estava buscando:");
+    r.seeking.forEach(function(s){ lines.push("- " + s); });
+    if(r.factsChips.length)
+      lines.push("Perfil confirmado nas falas dele: " + r.factsChips.join("; ") + ".");
+    lines.push("Dúvidas do cliente — sanadas ou em aberto:");
+    if(r.doubts.length){
+      r.doubts.forEach(function(d){
+        lines.push("- " + d.label + " (SPIN " + d.spin + "): " + d.statusLabel + "." +
+          " Ele disse: \"" + d.quote + "\"" +
+          (d.response ? " Resposta registrada do corretor: \"" + d.response + "\"" : ""));
+      });
+    } else lines.push("- Nenhuma dúvida/objeção registrada nesta conversa.");
+    if(!r.eligible){
+      lines.push("Etapas e técnicas: não avaliadas — sem fala do corretor registrada nesta sessão.");
+      lines.push("Registro da conversa: " + r.stats.robEntries + " fala(s) do corretor, " +
+        r.stats.cliEntries + " fala(s) do cliente, duração " + fmt(r.stats.duration) + ".");
+      return lines;
+    }
+    lines.push("Etapas e técnicas (nota por etapa):");
+    r.criteria.forEach(function(c){
+      if(!c.applicable){
+        lines.push("- " + c.title + ": não pontuada nesta conversa (sem dúvida registrada).");
+        return;
+      }
+      var doneLabels = c.checks.filter(function(x){ return x.done; })
+        .map(function(x){ return x.label; }).join("; ");
+      var missLabels = c.missing.map(function(x){ return x.label; }).join("; ");
+      lines.push("- " + c.title + ": " + c.score + "/" + c.max +
+        (doneLabels ? " · fez: " + doneLabels : "") +
+        (missLabels ? " · faltou: " + missLabels : ""));
+    });
+    lines.push("Pontos fortes do atendimento:");
+    r.strengths.forEach(function(s){ lines.push("- " + s); });
+    lines.push("Onde o corretor poderia ter avançado mais:");
+    r.advances.forEach(function(s, i){ lines.push((i + 1) + ". " + s); });
+    if(r.riskyPromise)
+      lines.push("ALERTA: apareceu promessa de aprovação/garantia na fala do corretor — corrigir: tudo sujeito à análise.");
+    lines.push("Registro da conversa: " + r.stats.robEntries + " fala(s) do corretor, " +
+      r.stats.cliEntries + " fala(s) do cliente, " + r.stats.questions +
+      " pergunta(s) do corretor, duração " + fmt(r.stats.duration) + ".");
+    return lines;
+  }
+  function reportEl(tag, className, text){
+    var el = document.createElement(tag);
+    if(className) el.className = className;
+    if(text !== undefined) el.textContent = text;
+    return el;
+  }
+  function renderReport(){
+    var r = computeReport();
+    var name = ($("leadName").value || "").trim();
+    $("reportTitle").textContent = "Resumo e pontuação do atendimento" + (name ? " — " + name : "");
+    $("btnReport").textContent = "Atualizar resumo";
+    $("btnCopyReport").disabled = entries.length === 0;
+    var body = $("reportBody");
+    body.innerHTML = "";
+
+    var scoreBox = reportEl("div", "report-score");
+    var pctEl = reportEl("div", "report-pct " +
+      (r.pct === null ? "bad" : r.pct >= 70 ? "good" : r.pct >= 55 ? "regular" : "bad"));
+    pctEl.textContent = r.pct === null ? "—" : r.pct;
+    if(r.pct !== null){
+      var small = reportEl("small", "", "%");
+      pctEl.appendChild(small);
+    }
+    var verdictBox = reportEl("div", "report-verdict");
+    verdictBox.appendChild(reportEl("b", "",
+      r.pct === null ? r.classification
+        : r.classification + (r.provisional ? " (provisório)" : "") +
+          " · " + r.totalScore + "/" + r.totalMax + " pontos"));
+    verdictBox.appendChild(reportEl("p", "", r.verdict));
+    var barWrap = reportEl("div", "");
+    barWrap.style.flex = "1 1 100%";
+    var bar = reportEl("div", "report-bar");
+    var fill = reportEl("i", "");
+    fill.style.width = (r.pct === null ? 0 : r.pct) + "%";
+    bar.appendChild(fill);
+    var scale = reportEl("div", "report-scale");
+    ["0 · insuficiente", "55 · regular", "70 · bom", "85 · excelente"].forEach(function(s){
+      scale.appendChild(reportEl("span", "", s));
+    });
+    barWrap.appendChild(bar); barWrap.appendChild(scale);
+    scoreBox.appendChild(pctEl); scoreBox.appendChild(verdictBox); scoreBox.appendChild(barWrap);
+    body.appendChild(scoreBox);
+
+    var stats = reportEl("div", "report-stats");
+    var t = r.temperature;
+    ["Duração: " + fmt(r.stats.duration),
+     "Falas do corretor: " + r.stats.robEntries,
+     "Falas do cliente: " + r.stats.cliEntries,
+     "Perguntas do corretor: " + r.stats.questions,
+     "Temperatura do cliente: " + (t.score === null ? "aguardando" : t.label + " " + t.score + "/100")
+    ].forEach(function(s){ stats.appendChild(reportEl("span", "fact", s)); });
+    body.appendChild(stats);
+
+    body.appendChild(reportEl("h3", "", "O que o cliente estava buscando"));
+    var seekUl = reportEl("ul", "report-list");
+    r.seeking.forEach(function(s){ seekUl.appendChild(reportEl("li", "", s)); });
+    body.appendChild(seekUl);
+    if(r.factsChips.length){
+      var factsBox = reportEl("div", "facts");
+      r.factsChips.forEach(function(c){ factsBox.appendChild(reportEl("span", "fact", c)); });
+      body.appendChild(factsBox);
+    }
+
+    body.appendChild(reportEl("h3", "", "Dúvidas do cliente — sanadas ou em aberto"));
+    var doubtUl = reportEl("ul", "report-list");
+    if(!r.doubts.length){
+      doubtUl.appendChild(reportEl("li", "",
+        "Nenhuma dúvida ou objeção registrada nesta conversa. Vale provocar: “o que mais te preocupa nesse passo?”"));
+    } else {
+      r.doubts.forEach(function(d){
+        var li = reportEl("li", "");
+        li.appendChild(reportEl("b", "", d.label));
+        var pillClass = d.status === "sanada" ? "ok"
+          : (d.status === "tratada" || d.status === "parcial") ? "mid" : "open";
+        li.appendChild(reportEl("span", "doubt-status " + pillClass, d.statusLabel));
+        li.appendChild(reportEl("span", "quote-snip", "Ele disse: “" + d.quote + "”"));
+        if(d.response)
+          li.appendChild(reportEl("span", "quote-snip", "Corretor respondeu: “" + d.response + "”"));
+        doubtUl.appendChild(li);
+      });
+    }
+    body.appendChild(doubtUl);
+
+    if(!r.eligible){
+      body.appendChild(reportEl("p", "report-empty",
+        "Etapas e técnicas não avaliadas nesta sessão: sem fala do corretor registrada, qualquer nota seria chute. Com os dois lados da conversa registrados, o resumo pontua abertura, qualificação SPIN, dúvidas tratadas e fechamento."));
+      var nextBox0 = reportEl("div", "report-next");
+      nextBox0.appendChild(reportEl("b", "", "Próxima pergunta e próxima ação"));
+      nextBox0.appendChild(reportEl("p", "", t.question));
+      nextBox0.appendChild(reportEl("p", "", "Próxima ação: " + t.action));
+      body.appendChild(nextBox0);
+      return r;
+    }
+    body.appendChild(reportEl("h3", "", "Etapas e técnicas — nota por etapa"));
+    var critBox = reportEl("div", "criteria");
+    r.criteria.forEach(function(c){
+      var box = reportEl("div", "criterion");
+      var head = reportEl("div", "criterion-head");
+      head.appendChild(reportEl("b", "", c.title));
+      var pts = reportEl("span", "pts", c.applicable ? c.score : "—");
+      var ptsSmall = reportEl("small", "", c.applicable ? "/" + c.max : " não pontuada");
+      pts.appendChild(ptsSmall);
+      head.appendChild(pts);
+      box.appendChild(head);
+      var cbar = reportEl("div", "criterion-bar");
+      var cfill = reportEl("i", c.pct >= 0.8 ? "full" : c.pct < 0.45 ? "low" : "");
+      cfill.style.width = (c.applicable ? Math.round(c.pct * 100) : 0) + "%";
+      cbar.appendChild(cfill);
+      box.appendChild(cbar);
+      c.checks.forEach(function(x){
+        var p = reportEl("p", "");
+        p.appendChild(reportEl("b", "", (x.done ? "✓ " : "✗ ") + x.label + " (" + x.score + "/" + x.points + ")"));
+        if(x.evidence) p.appendChild(document.createTextNode(" — " + x.evidence));
+        box.appendChild(p);
+      });
+      critBox.appendChild(box);
+    });
+    body.appendChild(critBox);
+
+    var cols = reportEl("div", "report-cols");
+    var colA = reportEl("div", "");
+    colA.appendChild(reportEl("h3", "", "Pontos fortes"));
+    var strongUl = reportEl("ul", "report-list");
+    r.strengths.forEach(function(s){ strongUl.appendChild(reportEl("li", "", s)); });
+    colA.appendChild(strongUl);
+    var colB = reportEl("div", "");
+    colB.appendChild(reportEl("h3", "", "Onde poderia ter avançado mais"));
+    var advUl = reportEl("ul", "report-list");
+    r.advances.forEach(function(s){ advUl.appendChild(reportEl("li", "", s)); });
+    colB.appendChild(advUl);
+    cols.appendChild(colA); cols.appendChild(colB);
+    body.appendChild(cols);
+
+    if(r.riskyPromise){
+      body.appendChild(reportEl("div", "report-alert",
+        "Alerta: apareceu promessa de aprovação ou garantia na fala do corretor. Parcela e subsídio são sempre sujeito à análise — corrigir isso no próximo contato."));
+    }
+    var nextBox = reportEl("div", "report-next");
+    nextBox.appendChild(reportEl("b", "", "Próxima pergunta e próxima ação"));
+    nextBox.appendChild(reportEl("p", "", t.question));
+    nextBox.appendChild(reportEl("p", "", "Próxima ação: " + t.action));
+    body.appendChild(nextBox);
+    return r;
+  }
+  function resetReport(){
+    reportGenerated = false;
+    $("reportTitle").textContent = "Resumo e pontuação do atendimento";
+    $("btnReport").textContent = "Gerar resumo agora";
+    $("btnCopyReport").disabled = true;
+    var body = $("reportBody");
+    body.innerHTML = "";
+    body.appendChild(reportEl("p", "report-empty",
+      "Nenhum resumo gerado ainda. Conduza o atendimento com a escuta ligada — ou digite as falas — e aperte Encerrar sessão: o resumo e a pontuação são gerados na hora, a partir do que foi falado na conversa. Você também pode gerar antes, para conferir no meio do atendimento."));
+  }
+  $("btnReport").addEventListener("click", function(){
+    reportGenerated = true;
+    var r = renderReport();
+    toast(r.pct === null
+      ? "Resumo gerado, mas sem base para pontuar ainda — confira o motivo na tela."
+      : "Resumo pronto: " + r.pct + "% — " + r.classification + ". Ele vai junto no envio para o CRM.");
+    $("reportCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("btnCopyReport").addEventListener("click", function(){
+    var name = ($("leadName").value || "").trim();
+    var lines = ["Resumo do atendimento" + (name ? " — " + name : "") +
+      " · " + new Date().toLocaleDateString("pt-BR") + " às " +
+      new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}), ""]
+      .concat(reportTextLines(computeReport()));
+    copyText(lines.join("\n"), "Resumo e pontuação copiados.");
   });
 
   /* ================= copiar / baixar sessão ================= */
@@ -1964,6 +2684,8 @@
     lines.push("Próxima pergunta SPIN específica: " + t.question);
     lines.push("Próxima ação sugerida: " + t.action);
     lines.push("");
+    reportTextLines(computeReport()).forEach(function(l){ lines.push(l); });
+    lines.push("");
     lines.push("Transcrição marcada (Robson, corretor x " + (name || "Cliente") + "), com o motivo de cada marcação:");
     if(entries.length){
       entries.forEach(function(e){
@@ -1985,7 +2707,7 @@
       });
     } else lines.push("(nenhuma sugestão gerada nesta sessão)");
     lines.push("");
-    lines.push("Pedido: atualize a ficha deste lead no CRM (crie se ainda não existir), registre esta sessão com os fatos confirmados, a temperatura e os motivos, as objeções nomeadas com as falas dele, defina a próxima ação a partir da próxima pergunta SPIN e reinicie o follow-up. Depois me confirme aqui o que foi atualizado.");
+    lines.push("Pedido: atualize a ficha deste lead no CRM (crie se ainda não existir), registre esta sessão com os fatos confirmados, a temperatura e os motivos, o resumo do atendimento com a pontuação das técnicas do corretor, o que o cliente estava buscando, as dúvidas sanadas e as em aberto com as falas dele, onde o corretor poderia ter avançado mais, defina a próxima ação a partir da próxima pergunta SPIN e reinicie o follow-up. Depois me confirme aqui o que foi atualizado, incluindo a pontuação do atendimento.");
     return lines.join("\n");
   }
   function copySessionText(text){
