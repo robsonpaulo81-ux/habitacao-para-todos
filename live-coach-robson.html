@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Live Coach Robson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#071a33; --navy2:#0b2a52; --navy3:#103763; --panel:#0d2f5c; --panel2:#123a6e;
+    --line:rgba(255,255,255,.14); --ink:#f4f8ff; --muted:#b9cbe4; --faint:#8fa9c9;
+    --yellow:#ffc21c; --yellow2:#ffd34d; --green:#22c55e; --green2:#16a34a; --red:#ff6b5e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(255,194,28,.16), transparent 60%),
+      radial-gradient(800px 520px at -10% 0%, rgba(37,99,235,.35), transparent 60%),
+      linear-gradient(180deg,#081f3f 0%, var(--navy) 55%, #051426 100%);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+
+  /* ---------- topo ---------- */
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 16px}
+  .top h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;margin:0;line-height:1.02}
+  .top h1 .y{color:var(--yellow)}
+  .top .sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+  .status{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid var(--line);
+    border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:40px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--faint);flex:none}
+  .status.ouvindo .dot{background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:pulse 1.5s infinite}
+  .status.pausado .dot{background:var(--yellow)}
+  .status.erro .dot{background:var(--red)}
+  @keyframes pulse{70%{box-shadow:0 0 0 11px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  @media (prefers-reduced-motion:reduce){.status.ouvindo .dot{animation:none}html{scroll-behavior:auto}}
+
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card + .card{margin-top:16px}
+  .card h2{font-family:Archivo,sans-serif;font-size:18px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+  .card .hint{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+
+  /* ---------- lead ---------- */
+  .lead{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:560px){.lead{grid-template-columns:1fr}}
+  label.fl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=tel],textarea{
+    width:100%;background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+    padding:12px 14px;min-height:48px;font-size:16px}
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  textarea{resize:vertical;line-height:1.45}
+
+  /* ---------- escuta ---------- */
+  .listen-row{display:flex;align-items:stretch;gap:12px;margin-top:16px}
+  #btnListen{
+    flex:1;border:0;border-radius:16px;min-height:68px;padding:14px 18px;
+    background:linear-gradient(180deg,var(--yellow2),var(--yellow));color:#231a00;
+    font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(19px,3.4vw,24px);letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    box-shadow:0 10px 26px rgba(255,194,28,.25)}
+  #btnListen:active{transform:translateY(1px)}
+  #btnListen.ouvindo{background:linear-gradient(180deg,#2ee06f,var(--green2));color:#04160a;box-shadow:0 10px 26px rgba(34,197,94,.3)}
+  #btnListen svg{flex:none}
+  .timer{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;
+    background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+  .timer b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;letter-spacing:.02em}
+  .timer span{font-size:11px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  @media (max-width:460px){.timer{min-width:82px}.timer b{font-size:20px}}
+
+  .speaker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+  .speaker .lbl{font-weight:700;color:var(--muted);font-size:14px}
+  .seg{display:inline-flex;background:rgba(3,17,36,.6);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .seg button{border:0;background:transparent;color:var(--muted);font-weight:800;border-radius:999px;
+    padding:10px 22px;min-height:44px;font-size:15px}
+  .seg button[aria-pressed=true]{background:var(--yellow);color:#231a00}
+  .seg button[aria-pressed=true].cli{background:#3b82f6;color:#fff}
+  .auto{margin-left:auto;display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--line);
+    color:var(--ink);border-radius:999px;padding:8px 14px 8px 10px;min-height:44px;font-weight:700;font-size:13.5px}
+  .auto .sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .15s}
+  .auto .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+  .auto[aria-pressed=true] .sw{background:var(--green2)}
+  .auto[aria-pressed=true] .sw::after{left:19px}
+  @media (max-width:640px){.auto{margin-left:0}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:12px;
+    padding:12px 18px;min-height:48px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .btn:hover{background:rgba(255,255,255,.12)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.danger{border-color:rgba(255,107,94,.5);color:#ffb3ab}
+  .btn.primary{background:var(--yellow);border-color:var(--yellow);color:#231a00}
+  .btn.primary:hover{background:var(--yellow2)}
+  .btn.green{background:var(--green2);border-color:var(--green2);color:#fff}
+  a.btn{text-decoration:none}
+
+  /* ---------- transcrição ---------- */
+  .transcript{margin-top:16px;background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:14px;
+    padding:14px;min-height:190px;max-height:46vh;overflow:auto}
+  .empty{color:var(--faint);line-height:1.55;margin:6px 2px}
+  .entry{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+  .entry:last-child{border-bottom:0}
+  .who{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:999px;padding:4px 10px;height:fit-content;margin-top:1px}
+  .who.cliente{background:rgba(59,130,246,.25);color:#a9c8ff}
+  .who.robson{background:rgba(255,194,28,.22);color:var(--yellow2)}
+  .entry p{margin:0;line-height:1.5;font-size:15.5px}
+  .entry time{display:block;color:var(--faint);font-size:12px;margin-top:2px;font-family:ui-monospace,Menlo,monospace}
+  .interim{color:var(--muted);font-style:italic;padding:9px 0 2px}
+
+  .manual{margin-top:14px}
+  .manual .row{display:flex;gap:10px;margin-top:8px}
+  .manual .row .btn{flex:none}
+  @media (max-width:560px){.manual .row{flex-direction:column}.manual .row .btn{width:100%}}
+
+  /* ---------- sugestão ---------- */
+  .suggest{position:sticky;top:14px}
+  @media (max-width:900px){.suggest{position:static}}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .tags[hidden]{display:none}
+  .tag{font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 12px;border:1px solid var(--line);color:var(--muted)}
+  .tag.obj{background:rgba(255,194,28,.16);border-color:rgba(255,194,28,.45);color:var(--yellow2)}
+  .tag.tech{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.45);color:#a9c8ff}
+  .quote{font-size:clamp(17px,2.6vw,20px);line-height:1.55;font-weight:600;margin:0;
+    background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .quote.none{color:var(--faint);font-weight:500;font-size:16px}
+  .next{margin:12px 0 0;color:var(--muted);line-height:1.55;font-size:14.5px}
+  .next b{color:var(--ink)}
+  .suggest .controls .btn{flex:1}
+  .heard{color:var(--faint);font-size:13.5px;margin:10px 0 0;line-height:1.5}
+  .heard b{color:var(--muted)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:999px;
+    padding:10px 14px;min-height:42px;font-weight:700;font-size:13.5px}
+  .chip:hover{border-color:rgba(255,194,28,.6);color:var(--yellow2)}
+
+  /* ---------- avisos / diagnóstico ---------- */
+  .alert{display:none;border-radius:14px;padding:14px 16px;line-height:1.55;margin-top:16px;font-size:14.5px}
+  .alert.show{display:block}
+  .alert.err{background:rgba(255,107,94,.14);border:1px solid rgba(255,107,94,.55)}
+  .alert.warn{background:rgba(255,194,28,.12);border:1px solid rgba(255,194,28,.5)}
+  .alert b{display:block;margin-bottom:4px}
+  .alert code{background:rgba(0,0,0,.35);border-radius:6px;padding:1px 7px;font-size:13px}
+  .tips{margin:0;padding-left:20px;line-height:1.65;color:var(--muted);font-size:14.5px}
+  .tips b{color:var(--ink)}
+  details.diag{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(3,17,36,.4)}
+  details.diag summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}
+  .diag dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-size:14px}
+  .diag dt{color:var(--faint);font-weight:700}
+  .diag dd{margin:0;word-break:break-word}
+  .session-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .session-actions .btn{flex:1;min-width:200px}
+  .foot{color:var(--faint);font-size:13px;line-height:1.6;margin-top:18px;text-align:center}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#0b2a52;border:1px solid rgba(255,194,28,.55);color:var(--ink);
+    border-radius:999px;padding:12px 20px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <h1>Live <span class="y">Coach</span></h1>
+      <p class="sub">Róbson Paullo · CRECI-GO 39673 · Águas Lindas de Goiás — escuta do atendimento com sugestão de resposta na hora.</p>
+    </div>
+    <div class="status" id="statusPill" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Pronto para escutar</span></div>
+  </div>
+
+  <div class="grid">
+    <!-- ============ coluna principal ============ -->
+    <div>
+      <section class="card" aria-label="Escuta do atendimento">
+        <div class="lead">
+          <div>
+            <label class="fl" for="leadName">Nome do lead</label>
+            <input type="text" id="leadName" placeholder="Ex.: Maria Silva" autocomplete="off">
+          </div>
+          <div>
+            <label class="fl" for="leadPhone">Telefone / WhatsApp do lead</label>
+            <input type="tel" id="leadPhone" placeholder="Ex.: 61 99999-9999" autocomplete="off" inputmode="tel">
+          </div>
+        </div>
+
+        <div class="listen-row">
+          <button id="btnListen" type="button">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span id="btnListenText">Ativar escuta</span>
+          </button>
+          <div class="timer" aria-label="Duração da sessão"><b id="timer">00:00</b><span>duração</span></div>
+        </div>
+
+        <div class="speaker">
+          <span class="lbl">Quem está falando agora:</span>
+          <div class="seg" role="group" aria-label="Quem está falando">
+            <button type="button" id="spkCliente" class="cli" aria-pressed="true">Cliente</button>
+            <button type="button" id="spkRobson" aria-pressed="false">Robson</button>
+          </div>
+          <button type="button" class="auto" id="autoToggle" aria-pressed="true">
+            <span class="sw" aria-hidden="true"></span>Sugestão automática
+          </button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Alterne Cliente/Robson conforme quem estiver falando. A sugestão automática sai de cada fala marcada como <b>Cliente</b>.</p>
+
+        <div class="controls">
+          <button type="button" class="btn" id="btnPause" disabled>Pausar</button>
+          <button type="button" class="btn danger" id="btnEnd" disabled>Encerrar sessão</button>
+          <button type="button" class="btn" id="btnClear">Nova sessão</button>
+        </div>
+
+        <div class="alert err" id="alertBox" role="alert"></div>
+        <div class="alert warn" id="embedBox">
+          <b>Você está dentro da moldura do Muse.</b>
+          Se o microfone bloquear aqui, abra esta página pelo link dela em uma aba própria do Chrome ou Edge e aperte <b>Ativar escuta</b> lá — fora da moldura, a permissão que você já liberou funciona.
+        </div>
+
+        <div class="transcript" id="transcript" aria-label="Transcrição ao vivo" aria-live="polite">
+          <p class="empty" id="transcriptEmpty">Nenhuma transcrição ainda. Aperte <b>Ativar escuta</b> durante o atendimento, de preferência com a chamada no viva-voz perto do microfone do computador. Para testar, coloque um vídeo falando em português no viva-voz.</p>
+          <div id="entries"></div>
+          <div class="interim" id="interim" hidden></div>
+        </div>
+
+        <div class="manual">
+          <label class="fl" for="manualText">Não captou? Digite a fala e gere a sugestão</label>
+          <textarea id="manualText" rows="2" placeholder="Ex.: a parcela está alta pra mim, não tenho entrada"></textarea>
+          <div class="row">
+            <button type="button" class="btn primary" id="btnManual">Registrar fala e gerar sugestão</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sessionCard" aria-label="Enviar sessão para o CRM">
+        <h2>Ao encerrar: mandar para o CRM</h2>
+        <p class="hint">Copie a sessão e cole no chat do Muse. Ele atualiza a ficha do lead no <b>CRM RP MINHA MORADIA</b>, registra o atendimento e reinicia o follow-up. A sessão fica só nesta aba — copie antes de fechar.</p>
+        <div class="session-actions">
+          <button type="button" class="btn green" id="btnCopySession">Copiar sessão para o Muse</button>
+          <button type="button" class="btn" id="btnDownload">Baixar sessão (.txt)</button>
+        </div>
+        <details class="diag" id="diagBox">
+          <summary>Diagnóstico do microfone</summary>
+          <dl>
+            <dt>Reconhecimento de voz</dt><dd id="dgSupport">verificando…</dd>
+            <dt>Dentro da moldura</dt><dd id="dgEmbed">verificando…</dd>
+            <dt>Permissão do microfone</dt><dd id="dgPerm">verificando…</dd>
+            <dt>Navegador</dt><dd id="dgBrowser">—</dd>
+            <dt>Último erro</dt><dd id="dgError">nenhum até agora</dd>
+          </dl>
+          <button type="button" class="btn" id="btnCopyDiag">Copiar diagnóstico</button>
+        </details>
+      </section>
+    </div>
+
+    <!-- ============ sugestão ============ -->
+    <div>
+      <section class="card suggest" aria-label="Sugestão de resposta">
+        <h2>Sugestão de resposta</h2>
+        <p class="hint" style="margin-bottom:0">Gerada na hora, a partir da fala do cliente. Leia, adapte do seu jeito e fale — sem prometer aprovação, sempre sujeito à análise.</p>
+        <div class="tags" id="suggestTags" hidden>
+          <span class="tag obj" id="tagObjection"></span>
+          <span class="tag tech" id="tagTechnique"></span>
+          <span class="tag" id="tagAlso" hidden></span>
+        </div>
+        <p class="quote none" id="suggestText" aria-live="polite">Quando o cliente falar, a resposta sugerida aparece aqui. Você também pode tocar em uma objeção abaixo para treinar ou responder rápido.</p>
+        <p class="next" id="suggestNext" hidden></p>
+        <p class="heard" id="suggestHeard" hidden></p>
+        <div class="controls">
+          <button type="button" class="btn primary" id="btnCopySuggest" disabled>Copiar sugestão</button>
+          <a class="btn" id="btnWhats" href="#" target="_blank" rel="noopener" aria-disabled="true" style="opacity:.42;pointer-events:none">WhatsApp do lead</a>
+        </div>
+        <p class="heard" id="whatsHint">Preencha o telefone do lead para abrir o WhatsApp já com a sugestão escrita.</p>
+      </section>
+
+      <section class="card" aria-label="Objeções rápidas">
+        <h2>Objeções rápidas</h2>
+        <p class="hint">Toque na objeção que o cliente levantou e a resposta aparece na hora, mesmo sem a escuta captar.</p>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <section class="card" aria-label="Como usar bem">
+        <h2>Como usar bem</h2>
+        <ul class="tips">
+          <li><b>Viva-voz ouve os dois lados:</b> o microfone do computador capta você e o cliente saindo da caixa de som.</li>
+          <li><b>De fone, ouve só você:</b> a voz do cliente fica no seu ouvido e não chega ao microfone. Nas objeções, repita o resumo do que ele disse ou volte pro viva-voz.</li>
+          <li><b>Avise o cliente</b> que o atendimento pode ser transcrito para registro — transparência gera confiança.</li>
+          <li><b>Melhor no Chrome ou Edge</b> do computador, que são os navegadores com reconhecimento de voz em português.</li>
+          <li>Valores da sugestão são só o padrão: <b>parcela a partir de R$ 599</b> e <b>subsídio de até R$ 105 mil</b>, sempre sujeito à análise.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">Live Coach do Róbson Paullo · CRECI-GO 39673 · Águas Lindas de Goiás e Entorno do DF<br>
+  A transcrição acontece no seu navegador. Ao encerrar, copie a sessão e cole no chat do Muse para atualizar o CRM.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= biblioteca de objeções ================= */
+  var LIB = [
+    { id:"negativado", label:"Nome negativado / score", technique:"Honestidade + plano",
+      patterns:[/nome sujo/,/negativad/,/restric/,/spc/,/serasa/,/score (baixo|ruim)/,/devo\b/,/divida/,/protesto/],
+      say:"Obrigado por me falar a verdade, isso já ajuda muito. Sendo direto com você: nome negativado pode travar a análise, e eu não vou te iludir prometendo aprovação. O caminho é a gente entender o que está negativado e montar um plano pra regularizar, porque sair do aluguel continua sendo possível — só precisa da ordem certa. Você sabe o que é essa restrição e de quando ela é?",
+      next:"Descobrir a origem e a idade da restrição. Não prometer prazo de aprovação." },
+    { id:"ja-tem-imovel", label:"Já tem imóvel", technique:"Qualificação transparente",
+      patterns:[/ja tenho (casa|imovel|apartamento)/,/tenho (casa|imovel) (proprio|no meu nome)/,/ja financiei/,/ja comprei (casa|imovel)/,/tenho um imovel/],
+      say:"Então eu preciso ser bem direto com você pra não te vender ilusão: quem já tem imóvel pode ficar fora do subsídio do Minha Casa Minha Vida, e isso muda tudo na conta. Antes de qualquer simulação, a gente confere a sua situação certinha, sujeito à análise. Esse imóvel está no seu nome e em qual cidade fica?",
+      next:"Confirmar se está no nome dele e a cidade. Se estiver, explicar o limite sem insistir." },
+    { id:"sem-entrada", label:"Sem entrada", technique:"Reduzir a barreira + conferir o caso",
+      patterns:[/nao tenho entrada/,/sem entrada/,/nao tenho (dinheiro|nada) guardado/,/entrada (alta|muito)/,/nao junto/,/nao consigo juntar/,/sem dinheiro/],
+      say:"Muita família começa exatamente assim, sem entrada guardada, então isso sozinho não te tira do jogo. O subsídio pode chegar a até R$ 105 mil, sujeito à análise, e é ele que ajuda a reduzir o que falta — e se você tiver FGTS, ele também pode entrar. Eu não vou te prometer valor sem conferir seu caso. Me fala: você tem FGTS ou algum valor guardado, mesmo que pequeno?",
+      next:"Levantar FGTS e qualquer reserva. Oferecer a simulação sem compromisso." },
+    { id:"fgts", label:"FGTS / entrada", technique:"Usar o recurso que já existe",
+      patterns:[/fgts/,/fundo de garantia/,/usar (o )?fgts/,/saldo do fgts/],
+      say:"Boa, o FGTS pode ajudar na entrada conforme as regras e a análise do seu caso — é um dinheiro seu que pode trabalhar a seu favor pra sair do aluguel. Eu não vou chutar valor sem conferir, porque depende do saldo e do seu tempo de carteira. Você sabe mais ou menos quanto tem de FGTS e há quanto tempo trabalha de carteira assinada?",
+      next:"Saldo aproximado do FGTS e tempo de CLT. Montar a simulação com essa possibilidade." },
+    { id:"autonomo", label:"Autônomo / renda não comprovada", technique:"Organização documental",
+      patterns:[/autonom/,/sem carteira/,/nao comprovo/,/renda informal/,/trabalho por conta/,/\bmei\b/,/nao tenho como comprovar/,/sem registro/],
+      say:"Autônomo não está fora do Minha Casa Minha Vida, fica tranquilo. O que o banco pede é a renda organizada do jeito que ele aceita, e aí eu te ajudo a montar isso — movimentação em conta, por exemplo, conta a história da sua renda. Tudo sujeito à análise, sem promessa milagrosa. Você recebe mais por Pix e conta ou em dinheiro? E há quanto tempo trabalha assim?",
+      next:"Como recebe e há quanto tempo. Explicar que a organização vem antes da análise." },
+    { id:"parcela-alta", label:"Parcela alta", technique:"Comparar com o aluguel",
+      patterns:[/parcela (ta |esta )?(alta|cara|pesada)/,/muito caro/,/nao cabe/,/mensalidade alta/,/parcela.*nao (da|consigo)/,/valor (alto|muito)/,/preco (alto|caro)/],
+      say:"Entendo, parcela é a primeira coisa que a gente olha mesmo. Só compara comigo: o aluguel você paga todo mês e ele não volta, já a parcela constrói o que é seu — e aqui a gente trabalha com parcela a partir de R$ 599, sujeito à análise do seu caso. Quanto você paga de aluguel hoje? Se a simulação mostrar uma parcela perto disso, faz sentido pelo menos a gente conferir sem compromisso?",
+      next:"Valor do aluguel atual. Se a parcela simulada ficar perto, avançar pra simulação." },
+    { id:"aluguel-barato", label:"Aluguel mais barato", technique:"Custo do aluguel no tempo",
+      patterns:[/aluguel (e |ta |esta )?(barato|mais barato)/,/pago pouco/,/alugar compensa/,/aluguel.*compensa/,/mais barato alugar/],
+      say:"Se o seu aluguel está barato, eu entendo a dúvida, faz sentido. A pergunta que eu deixo é: daqui a alguns anos, esse dinheiro que você pagou de aluguel volta pra você? Na parcela a partir de R$ 599, sujeito à análise, cada mês vira patrimônio seu. Quanto você paga hoje e há quanto tempo mora aí? Aí eu te mostro a conta dos dois lados, sem pressão.",
+      next:"Valor e tempo de aluguel. Mostrar a soma do aluguel ao longo dos anos." },
+    { id:"financiamento-longo", label:"Medo do financiamento longo", technique:"Reenquadrar prazo x aluguel",
+      patterns:[/financiamento (longo|muito tempo)/,/muitos anos/,/divida (longa|pra vida)/,/medo de financiar/,/ficar preso/,/anos pagando/,/prazo (longo|muito)/],
+      say:"Esse medo é normal, financiamento longo assusta qualquer um. Mas pensa comigo: o aluguel também é um compromisso todo mês, só que sem construir nada seu no final. Com parcela a partir de R$ 599, sujeito à análise, você pode ir amortizando quando sobrar um extra e encurtar esse caminho. O que te preocupa mais: o prazo em si ou o valor da parcela caber no mês?",
+      next:"Separar medo de prazo de medo de parcela. Falar de amortização sem prometer quitação rápida." },
+    { id:"conjuge", label:"Cônjuge não quer / precisa falar", technique:"Incluir quem decide",
+      patterns:[/esposa nao quer/,/marido nao quer/,/falar com (a |minha )?esposa/,/falar com (o |meu )?marido/,/minha mulher/,/meu esposo/,/ela nao quer/,/ele nao quer/,/decidir (junto|com)/],
+      say:"Decisão de casa se toma em família, e eu não quero passar por cima de ninguém. Me ajuda a entender: o que mais preocupa ela — a parcela, a entrada ou a localização? A gente pode conversar os três rapidinho, sem compromisso, pra ela ouvir direto de mim e tirar as dúvidas. Qual horário funciona melhor pros dois juntos?",
+      next:"Agendar conversa com o casal. Perguntar qual é a preocupação principal do cônjuge." },
+    { id:"vou-pensar", label:"Vou pensar / esperar", technique:"Isolar a objeção real",
+      patterns:[/vou pensar/,/preciso pensar/,/depois (eu vejo|a gente ve)/,/ano que vem/,/mais pra frente/,/agora nao/,/esperar (um pouco|mais)/,/vou ver\b/,/deixa eu ver/],
+      say:"Pensar é justo, é uma decisão grande e eu não quero que você decida no impulso. Só me ajuda numa coisa pra eu não te deixar sem resposta: o que falta pra você decidir — é a parcela, a entrada, a localização ou a segurança de dar esse passo? Porque enquanto pensa, o aluguel continua saindo todo mês. Se a gente resolver esse ponto, você avança?",
+      next:"Fazer ele nomear o ponto real. Combinar data de retorno, não deixar em aberto." },
+    { id:"medo-golpe", label:"Medo de golpe / desconfiança", technique:"Prova e transparência",
+      patterns:[/golpe/,/fraude/,/desconfia/,/e verdade (isso|mesmo)/,/muito bom pra ser verdade/,/seguro (isso|mesmo)/,/confiavel/,/nao confio/],
+      say:"Você está certíssimo em desconfiar, tem muita promessa falsa por aí. Eu sou o Róbson Paullo, corretor CRECI-GO 39673, aqui de Águas Lindas, e comigo nada de pagar sem contrato e documento conferido, etapa por etapa, tudo sujeito à análise do banco. Quer que eu te mande minha identificação e te explique cada etapa antes de qualquer compromisso?",
+      next:"Enviar identificação CRECI e explicar as etapas. Nunca pedir pagamento fora do processo." },
+    { id:"casa-nao-apto", label:"Quer casa, não apartamento", technique:"Motivo por trás da preferência",
+      patterns:[/quero casa/,/nao quero apartamento/,/apartamento (pequeno|nao)/,/prefiro casa/,/quintal/,/casa (sozinha|no lote)/,/so casa/],
+      say:"Entendi, casa é a sua preferência e eu respeito isso. Me conta o que pesa mais pra você: quintal, privacidade ou espaço pras crianças? Sabendo disso, eu busco opção que respeite o que você quer e que caiba na análise, com parcela a partir de R$ 599 sujeito à análise. Se aparecer apartamento que atenda esse ponto principal, você pelo menos olharia, ou casa é inegociável?",
+      next:"Descobrir o motivo real. Confirmar se casa é inegociável ou preferência." },
+    { id:"longe-trabalho", label:"Longe do trabalho", technique:"Comparar o trajeto real",
+      patterns:[/longe (do trabalho|daqui|demais)/,/distancia/,/transito/,/br ?070/,/trabalho (em|no|na) (brasilia|ceilandia|taguatinga|samambaia)/,/muito longe/,/deslocamento/],
+      say:"Localização errada vira problema todo dia, então sua preocupação é legítima. Onde você trabalha e quanto tempo leva hoje de onde mora? A gente compara o trajeto real, não o chute no mapa. Se o tempo ficar parecido e a parcela a partir de R$ 599, sujeito à análise, couber no seu bolso, vale pelo menos conhecer o lugar pessoalmente?",
+      next:"Local de trabalho e tempo atual de trajeto. Comparar com o trajeto do imóvel." },
+    { id:"inseguranca", label:"Medo / insegurança com Águas Lindas", technique:"Bairro específico, não generalizar",
+      patterns:[/perigoso/,/inseguranca/,/violencia/,/bairro (ruim|perigoso)/,/aguas lindas.*(medo|perigo|ruim)/,/medo.*aguas lindas/,/assalto/,/seguranca do bairro/],
+      say:"Segurança da família vem primeiro, nisso eu não discuto com você. E eu não vou dizer que todo bairro é igual, porque não é. Você já conhece a região desse imóvel ou ouviu falar? O certo é olhar a localização específica: rua, comércio perto, rotina de quem já mora lá. O que mais te preocupa quando pensa em morar aqui?",
+      next:"Separar fama da cidade da realidade do bairro. Oferecer visita em horário de movimento." },
+    { id:"por-que-agora", label:"Por que comprar agora", technique:"Urgência sem pressão",
+      patterns:[/por ?que (comprar )?agora/,/esperar (baixar|cair)/,/juros (alto|altos)/,/momento (ruim|errado)/,/preco vai (cair|baixar)/,/melhor esperar/,/nao e (a )?hora/],
+      say:"Não é comprar por pressão minha, longe disso. O motivo de conferir agora é simples: o subsídio pode chegar a até R$ 105 mil, sujeito à análise, e enquanto espera, o aluguel continua saindo todo mês sem construir nada seu. A simulação não te obriga a nada — ela só mostra se hoje você já se encaixa. Se a conta ficar boa pra você, você considera, ou já decidiu esperar de qualquer jeito?",
+      next:"Simulação sem compromisso como próximo passo. Respeitar se a decisão for esperar." },
+    { id:"documentos", label:"Documentos / papelada", technique:"Simplificar o processo",
+      patterns:[/documento/,/papelada/,/comprovante/,/o que precisa (pra|para)/,/quais papeis/],
+      say:"Fica tranquilo que eu te passo a lista certinha e confiro um por um com você, sem você correr atrás sozinho. Primeiro a gente faz a simulação pra saber se o caminho vale a pena, tudo sujeito à análise, e só depois junta papel. Você já tem documento pessoal, comprovante de renda e de residência separados?",
+      next:"Simulação primeiro, papel depois. Listar o que ele já tem em mãos." },
+    { id:"interesse", label:"Interesse / quer avançar", technique:"Próximo passo concreto",
+      patterns:[/gostei/,/quero (visitar|simular|conhecer)/,/como funciona/,/pode mandar/,/vamos fazer/,/quero sim/,/me interessa/,/tenho interesse/,/quero saber mais/],
+      say:"Ótimo, então o próximo passo é simples e sem compromisso: eu monto sua simulação e a gente agenda pra você conhecer pessoalmente. Pra simulação sair realista, me confirma três coisas: renda aproximada da família, se trabalha de carteira assinada e tem FGTS, e quanto paga de aluguel hoje. Com isso eu te mostro o caminho de verdade, sujeito à análise, sem promessa vazia.",
+      next:"Coletar renda, CLT/FGTS e aluguel atual. Agendar visita com dia e hora." }
+  ];
+
+  var FALLBACK = {
+    id:"qualificacao", label:"Escuta + qualificação", technique:"Perguntas de qualificação",
+    say:"Entendi, e pra eu te responder certo, sem chute, deixa eu te conhecer melhor rapidinho. Hoje você paga aluguel? Trabalha de carteira assinada, tem FGTS, ou é autônomo? E a renda da família fica mais ou menos em quanto? Com isso eu monto sua simulação — parcela a partir de R$ 599 e subsídio de até R$ 105 mil, sujeito à análise — e te mostro se o caminho faz sentido pra você.",
+    next:"Qualificar: aluguel atual, CLT/FGTS ou autônomo, renda familiar e cidade onde mora."
+  };
+
+  function normalize(s){
+    return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+  }
+  function detect(text){
+    var t = normalize(text), scored = [];
+    LIB.forEach(function(item){
+      var score = 0;
+      item.patterns.forEach(function(rx){ if(rx.test(t)) score += 2 + Math.min(3, rx.source.length/14); });
+      if(score > 0) scored.push({item:item, score:score});
+    });
+    scored.sort(function(a,b){ return b.score - a.score; });
+    if(!scored.length) return { main:FALLBACK, also:null };
+    return { main:scored[0].item, also:(scored[1] && scored[1].score >= 2) ? scored[1].item : null };
+  }
+
+  /* ================= estado ================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var entries = [];        // {speaker, text, at (segundos)}
+  var suggestions = [];    // {label, technique, say, trigger, at}
+  var currentSpeaker = "cliente";
+  var autoSuggest = true;
+  var listening = false, paused = false, ended = false, wantListening = false;
+  var elapsedBase = 0, startedAt = null, timerId = null;
+  var lastError = null, restartCount = 0, restartWindow = 0;
+
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var rec = null;
+
+  function elapsed(){
+    return elapsedBase + (startedAt ? (Date.now() - startedAt)/1000 : 0);
+  }
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    var mm = (m<10?"0":"")+m, ss = (s<10?"0":"")+s;
+    return h > 0 ? h+":"+mm+":"+ss : mm+":"+ss;
+  }
+  function tick(){ $("timer").textContent = fmt(elapsed()); }
+  function startTimer(){ if(!timerId){ startedAt = Date.now(); timerId = setInterval(tick, 500); tick(); } }
+  function stopTimer(){ if(timerId){ elapsedBase = elapsed(); startedAt = null; clearInterval(timerId); timerId = null; tick(); } }
+
+  var toastId = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastId); toastId = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  function setStatus(mode, text){
+    var pill = $("statusPill");
+    pill.className = "status" + (mode ? " " + mode : "");
+    $("statusText").textContent = text;
+  }
+  function refreshButtons(){
+    var btn = $("btnListen");
+    btn.classList.toggle("ouvindo", listening && !paused);
+    $("btnListenText").textContent = listening && !paused ? "Ouvindo… toque para pausar"
+      : paused ? "Retomar escuta" : ended ? "Ativar escuta de novo" : "Ativar escuta";
+    $("btnPause").disabled = !listening && !paused;
+    $("btnPause").textContent = paused ? "Retomar" : "Pausar";
+    $("btnEnd").disabled = !listening && !paused && entries.length === 0;
+  }
+
+  /* ================= transcrição e sugestão ================= */
+  function addEntry(speaker, text){
+    text = (text||"").trim();
+    if(!text) return;
+    var entry = { speaker:speaker, text:text, at:elapsed() };
+    entries.push(entry);
+    $("transcriptEmpty").hidden = true;
+    var div = document.createElement("div"); div.className = "entry";
+    var who = document.createElement("span");
+    who.className = "who " + speaker;
+    who.textContent = speaker === "cliente" ? "Cliente" : "Robson";
+    var body = document.createElement("div");
+    var p = document.createElement("p"); p.textContent = text;
+    var time = document.createElement("time"); time.textContent = fmt(entry.at);
+    body.appendChild(p); body.appendChild(time);
+    div.appendChild(who); div.appendChild(body);
+    $("entries").appendChild(div);
+    var box = $("transcript"); box.scrollTop = box.scrollHeight;
+    if(speaker === "cliente" && autoSuggest) suggest(text, "fala do cliente");
+    refreshButtons();
+  }
+
+  var currentSuggestion = null;
+  function suggest(triggerText, source){
+    var found = detect(triggerText);
+    var item = found.main;
+    currentSuggestion = item;
+    suggestions.push({ label:item.label, technique:item.technique, say:item.say,
+      trigger:triggerText, source:source, at:elapsed() });
+    $("suggestTags").hidden = false;
+    $("tagObjection").textContent = "Objeção: " + item.label;
+    $("tagTechnique").textContent = "Técnica: " + item.technique;
+    var also = $("tagAlso");
+    if(found.also){ also.hidden = false; also.textContent = "Também ouvi: " + found.also.label; }
+    else also.hidden = true;
+    var q = $("suggestText");
+    q.classList.remove("none");
+    q.textContent = "“" + item.say + "”";
+    var nx = $("suggestNext");
+    nx.hidden = false;
+    nx.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "Seu próximo passo: ";
+    nx.appendChild(b); nx.appendChild(document.createTextNode(item.next));
+    var heard = $("suggestHeard");
+    heard.hidden = false;
+    heard.innerHTML = "";
+    var hb = document.createElement("b"); hb.textContent = "Ouvi: ";
+    heard.appendChild(hb);
+    heard.appendChild(document.createTextNode("“" + triggerText + "” (" + source + ", " + fmt(elapsed()) + ")"));
+    $("btnCopySuggest").disabled = false;
+    updateWhats();
+  }
+
+  function updateWhats(){
+    var a = $("btnWhats");
+    var digits = ($("leadPhone").value || "").replace(/\D/g, "");
+    if(digits.length >= 10 && currentSuggestion){
+      var full = digits.indexOf("55") === 0 && digits.length >= 12 ? digits : "55" + digits;
+      a.href = "https://wa.me/" + full + "?text=" + encodeURIComponent(currentSuggestion.say);
+      a.style.opacity = "1"; a.style.pointerEvents = "auto"; a.removeAttribute("aria-disabled");
+      $("whatsHint").textContent = "Abre o WhatsApp do lead já com a sugestão escrita — revise antes de enviar.";
+    } else {
+      a.href = "#"; a.style.opacity = ".42"; a.style.pointerEvents = "none"; a.setAttribute("aria-disabled","true");
+      $("whatsHint").textContent = digits.length >= 10
+        ? "Assim que surgir uma sugestão, o WhatsApp abre com ela escrita."
+        : "Preencha o telefone do lead para abrir o WhatsApp já com a sugestão escrita.";
+    }
+  }
+  $("leadPhone").addEventListener("input", updateWhats);
+
+  /* chips de objeções rápidas */
+  var chipsBox = $("chips");
+  LIB.forEach(function(item){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = item.label;
+    b.addEventListener("click", function(){
+      suggest(item.label, "objeção rápida tocada na tela");
+      toast("Sugestão pronta: " + item.label);
+      document.querySelector(".suggest").scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+    chipsBox.appendChild(b);
+  });
+
+  /* ================= reconhecimento de voz ================= */
+  function showError(title, bodyHtml){
+    var box = $("alertBox");
+    box.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = title;
+    box.appendChild(b);
+    var span = document.createElement("span"); span.innerHTML = bodyHtml;
+    box.appendChild(span);
+    box.classList.add("show");
+  }
+  function hideError(){ $("alertBox").classList.remove("show"); }
+
+  function browserName(){
+    var ua = navigator.userAgent;
+    if(/Edg\//.test(ua)) return "Microsoft Edge";
+    if(/Chrome\//.test(ua)) return "Google Chrome";
+    if(/Firefox\//.test(ua)) return "Firefox (sem reconhecimento de voz)";
+    if(/Safari\//.test(ua)) return "Safari (reconhecimento limitado)";
+    return "navegador não identificado";
+  }
+
+  function updateDiag(){
+    $("dgSupport").textContent = SR ? "disponível neste navegador (pt-BR)" : "NÃO disponível neste navegador — use Chrome ou Edge";
+    $("dgEmbed").textContent = embedded ? "sim — a moldura pode bloquear o microfone" : "não — aba própria, caminho recomendado";
+    $("dgBrowser").textContent = browserName();
+    $("dgError").textContent = lastError ? lastError : "nenhum até agora";
+    if(navigator.permissions && navigator.permissions.query){
+      navigator.permissions.query({name:"microphone"}).then(function(st){
+        $("dgPerm").textContent = st.state === "granted" ? "permitido"
+          : st.state === "denied" ? "bloqueado nas configurações do navegador" : "ainda não perguntado (o navegador pergunta ao ativar)";
+        st.onchange = updateDiag;
+      }).catch(function(){ $("dgPerm").textContent = "não foi possível consultar"; });
+    } else {
+      $("dgPerm").textContent = "não foi possível consultar neste navegador";
+    }
+  }
+
+  function buildRec(){
+    rec = new SR();
+    rec.lang = "pt-BR";
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = function(ev){
+      var interim = "";
+      for(var i = ev.resultIndex; i < ev.results.length; i++){
+        var res = ev.results[i];
+        var text = res[0] && res[0].transcript ? res[0].transcript : "";
+        if(res.isFinal){ addEntry(currentSpeaker, text); }
+        else interim += text;
+      }
+      var box = $("interim");
+      if(interim.trim()){ box.hidden = false; box.textContent = "ouvindo: " + interim.trim() + "…"; }
+      else box.hidden = true;
+    };
+
+    rec.onerror = function(ev){
+      var err = ev.error || "desconhecido";
+      if(err === "no-speech" || err === "aborted") return; // silêncio normal; onend reinicia
+      lastError = err + (ev.message ? " — " + ev.message : "");
+      updateDiag();
+      if(err === "not-allowed" || err === "service-not-allowed"){
+        wantListening = false; listening = false; paused = false; stopTimer();
+        setStatus("erro", "Microfone bloqueado");
+        if(embedded){
+          showError("A escuta foi bloqueada pela moldura do Muse, não pela sua permissão.",
+            "O microfone pode já estar permitido no Chrome, mas a janela incorporada não libera o microfone para esta tela. " +
+            "Erro do navegador: <code>" + err + "</code>. Abra esta página pelo link dela em uma aba própria do Chrome ou Edge e aperte <b>Ativar escuta</b> lá. " +
+            "Enquanto isso, você pode digitar a fala do cliente aqui embaixo ou tocar numa objeção rápida que a sugestão sai do mesmo jeito.");
+        } else {
+          showError("Permissão do microfone negada neste navegador.",
+            "Erro do navegador: <code>" + err + "</code>. Clique no ícone de ajustes ao lado do endereço do site, abra <b>Configurações do site</b>, " +
+            "mude <b>Microfone</b> para <b>Permitir</b>, recarregue a página e aperte <b>Ativar escuta</b> de novo. " +
+            "Confira também no Windows: Configurações → Privacidade e segurança → Microfone, com o acesso ligado.");
+        }
+        refreshButtons();
+      } else if(err === "audio-capture"){
+        wantListening = false; listening = false; paused = false; stopTimer();
+        setStatus("erro", "Microfone não encontrado");
+        showError("Nenhum microfone foi encontrado.",
+          "Erro do navegador: <code>" + err + "</code>. Confira se o microfone do computador ou do fone está conectado e selecionado como padrão no Windows, depois aperte <b>Ativar escuta</b> de novo.");
+        refreshButtons();
+      } else if(err === "network"){
+        showError("A transcrição falhou por rede.",
+          "Erro do navegador: <code>" + err + "</code>. O reconhecimento de voz do Chrome precisa de internet. Confira a conexão — a escuta tenta continuar sozinha; se travar, pause e retome.");
+      } else {
+        showError("A escuta encontrou um erro.",
+          "Erro do navegador: <code>" + err + "</code>. Pause e retome a escuta; se repetir, copie o diagnóstico aqui embaixo e cole no chat do Muse.");
+      }
+    };
+
+    rec.onend = function(){
+      $("interim").hidden = true;
+      if(wantListening && !paused && !ended){
+        var now = Date.now();
+        if(now - restartWindow > 10000){ restartWindow = now; restartCount = 0; }
+        restartCount++;
+        if(restartCount > 8){
+          wantListening = false; listening = false; stopTimer();
+          setStatus("erro", "Escuta interrompida");
+          showError("A escuta parou de reiniciar sozinha.",
+            "O navegador encerrou o reconhecimento várias vezes seguidas. Aperte <b>Ativar escuta</b> para tentar de novo; se repetir, copie o diagnóstico e cole no chat do Muse.");
+          refreshButtons();
+          return;
+        }
+        setTimeout(function(){
+          if(wantListening && !paused && !ended){
+            try { rec.start(); } catch(e){ /* já rodando */ }
+          }
+        }, 350);
+      }
+    };
+  }
+
+  function startListening(){
+    hideError();
+    if(!SR){
+      lastError = "SpeechRecognition indisponível neste navegador";
+      updateDiag();
+      setStatus("erro", "Navegador sem reconhecimento de voz");
+      showError("Este navegador não tem reconhecimento de voz.",
+        "Abra esta página no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> do computador e aperte <b>Ativar escuta</b> lá. " +
+        "Enquanto isso, digite a fala do cliente aqui embaixo ou toque numa objeção rápida que a sugestão sai do mesmo jeito.");
+      return;
+    }
+    if(!rec) buildRec();
+    ended = false; paused = false; wantListening = true; listening = true;
+    try { rec.start(); } catch(e){ /* já estava rodando */ }
+    startTimer();
+    setStatus("ouvindo", "Ouvindo — fale com o cliente no viva-voz");
+    refreshButtons();
+  }
+
+  function pauseListening(){
+    paused = true; wantListening = false;
+    if(rec){ try { rec.stop(); } catch(e){} }
+    stopTimer();
+    setStatus("pausado", "Escuta pausada");
+    refreshButtons();
+  }
+
+  function endSession(){
+    ended = true; paused = false; wantListening = false; listening = false;
+    if(rec){ try { rec.stop(); } catch(e){} }
+    stopTimer();
+    setStatus("", "Sessão encerrada — copie para o Muse");
+    refreshButtons();
+    toast("Sessão encerrada. Agora copie e cole no chat do Muse.");
+    $("sessionCard").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  $("btnListen").addEventListener("click", function(){
+    if(listening && !paused) pauseListening();
+    else startListening();
+  });
+  $("btnPause").addEventListener("click", function(){
+    if(paused) startListening(); else pauseListening();
+  });
+  $("btnEnd").addEventListener("click", endSession);
+
+  var clearArmed = false, clearTimer = null;
+  $("btnClear").addEventListener("click", function(){
+    if((entries.length || suggestions.length) && !clearArmed){
+      clearArmed = true;
+      this.textContent = "Tem certeza? Toque de novo";
+      clearTimer = setTimeout(function(){
+        clearArmed = false; $("btnClear").textContent = "Nova sessão";
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer); clearArmed = false;
+    this.textContent = "Nova sessão";
+    ended = false; paused = false; wantListening = false; listening = false;
+    if(rec){ try { rec.stop(); } catch(e){} }
+    stopTimer(); elapsedBase = 0; tick();
+    entries = []; suggestions = []; currentSuggestion = null;
+    $("entries").innerHTML = "";
+    $("transcriptEmpty").hidden = false;
+    $("interim").hidden = true;
+    $("leadName").value = ""; $("leadPhone").value = "";
+    $("manualText").value = "";
+    $("suggestTags").hidden = true;
+    var q = $("suggestText");
+    q.classList.add("none");
+    q.textContent = "Quando o cliente falar, a resposta sugerida aparece aqui. Você também pode tocar em uma objeção abaixo para treinar ou responder rápido.";
+    $("suggestNext").hidden = true; $("suggestHeard").hidden = true;
+    $("btnCopySuggest").disabled = true;
+    hideError();
+    setStatus("", "Pronto para escutar");
+    updateWhats(); refreshButtons();
+    toast("Nova sessão pronta.");
+  });
+
+  /* alternância de quem fala */
+  function setSpeaker(sp){
+    currentSpeaker = sp;
+    $("spkCliente").setAttribute("aria-pressed", sp === "cliente" ? "true" : "false");
+    $("spkRobson").setAttribute("aria-pressed", sp === "robson" ? "true" : "false");
+  }
+  $("spkCliente").addEventListener("click", function(){ setSpeaker("cliente"); });
+  $("spkRobson").addEventListener("click", function(){ setSpeaker("robson"); });
+
+  $("autoToggle").addEventListener("click", function(){
+    autoSuggest = !autoSuggest;
+    this.setAttribute("aria-pressed", autoSuggest ? "true" : "false");
+    toast(autoSuggest ? "Sugestão automática ligada." : "Sugestão automática desligada — use as objeções rápidas.");
+  });
+
+  /* fala manual */
+  function manualSubmit(){
+    var text = $("manualText").value.trim();
+    if(!text){ toast("Digite a fala primeiro."); $("manualText").focus(); return; }
+    if(!startedAt && elapsedBase === 0 && !ended) startTimer();
+    addEntry(currentSpeaker, text);
+    if(currentSpeaker === "robson") toast("Fala registrada como Robson — sem sugestão automática.");
+    $("manualText").value = "";
+  }
+  $("btnManual").addEventListener("click", manualSubmit);
+  $("manualText").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) manualSubmit();
+  });
+
+  /* ================= copiar / baixar ================= */
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Não consegui copiar — selecione o texto e copie manualmente."); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  $("btnCopySuggest").addEventListener("click", function(){
+    if(currentSuggestion) copyText(currentSuggestion.say, "Sugestão copiada.");
+  });
+
+  function sessionText(){
+    var name = $("leadName").value.trim();
+    var phone = $("leadPhone").value.trim();
+    var now = new Date();
+    var dateStr = now.toLocaleDateString("pt-BR") + " às " +
+      now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+    var lines = [];
+    lines.push("Olá Muse, atualiza o CRM RP MINHA MORADIA com esta sessão do Live Coach e reinicia o follow-up deste lead.");
+    lines.push("");
+    lines.push("Lead: " + (name || "não informado — identificar pela conversa abaixo"));
+    lines.push("Telefone/WhatsApp: " + (phone || "não informado"));
+    lines.push("Data da sessão: " + dateStr);
+    lines.push("Duração: " + fmt(elapsed()));
+    lines.push("");
+    lines.push("Transcrição marcada:");
+    if(entries.length){
+      entries.forEach(function(e){
+        lines.push("[" + fmt(e.at) + "] " + (e.speaker === "cliente" ? "Cliente" : "Robson") + ": " + e.text);
+      });
+    } else {
+      lines.push("(sem transcrição registrada nesta sessão)");
+    }
+    lines.push("");
+    lines.push("Sugestões usadas no atendimento:");
+    if(suggestions.length){
+      suggestions.forEach(function(s, i){
+        lines.push((i+1) + ". Objeção detectada: " + s.label + " · Técnica: " + s.technique +
+          " · em " + fmt(s.at) + " (" + s.source + ": \"" + s.trigger + "\")");
+        lines.push("   Sugestão: " + s.say);
+      });
+    } else {
+      lines.push("(nenhuma sugestão gerada nesta sessão)");
+    }
+    lines.push("");
+    lines.push("Pedido: atualize a ficha deste lead no CRM (crie se ainda não existir), registre esta sessão de atendimento com as objeções levantadas, defina a próxima ação e reinicie o follow-up. Depois me confirme aqui o que foi atualizado.");
+    return lines.join("\n");
+  }
+
+  $("btnCopySession").addEventListener("click", function(){
+    copyText(sessionText(), "Sessão copiada — cole no chat do Muse.");
+  });
+  $("btnDownload").addEventListener("click", function(){
+    var blob = new Blob([sessionText()], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var name = ($("leadName").value.trim() || "lead").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+    a.href = url; a.download = "live-coach-" + name + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("Arquivo da sessão baixado.");
+  });
+  $("btnCopyDiag").addEventListener("click", function(){
+    var text = [
+      "Diagnóstico do Live Coach",
+      "Reconhecimento de voz: " + $("dgSupport").textContent,
+      "Dentro da moldura do Muse: " + $("dgEmbed").textContent,
+      "Permissão do microfone: " + $("dgPerm").textContent,
+      "Navegador: " + $("dgBrowser").textContent,
+      "Último erro: " + $("dgError").textContent
+    ].join("\n");
+    copyText(text, "Diagnóstico copiado — cole no chat do Muse.");
+  });
+
+  /* ================= início ================= */
+  if(embedded) $("embedBox").classList.add("show");
+  if(!SR){
+    setStatus("erro", "Use Chrome ou Edge para a escuta");
+  }
+  updateDiag();
+  refreshButtons();
+  tick();
+})();
+</script>
+</body>
+</html>
