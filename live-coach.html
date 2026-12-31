@@ -189,6 +189,26 @@
     padding:10px 14px;min-height:42px;font-weight:700;font-size:13.5px}
   .chip:hover{border-color:rgba(255,194,28,.6);color:var(--yellow2)}
 
+  /* ---------- objeções rápidas (ocultas atrás de botão) ---------- */
+  .objections-card{padding:10px}
+  #btnToggleObjections{width:100%;border:1px solid rgba(255,194,28,.55);border-radius:14px;
+    background:rgba(255,194,28,.1);color:var(--ink);min-height:68px;padding:13px 16px;
+    display:flex;align-items:center;gap:14px;text-align:left}
+  #btnToggleObjections:hover{background:rgba(255,194,28,.16)}
+  #btnToggleObjections .obj-txt{flex:1;min-width:0}
+  #btnToggleObjections .obj-txt b{display:block;font-family:Archivo,sans-serif;font-weight:900;
+    font-size:19px;letter-spacing:-.01em;line-height:1.2}
+  #btnToggleObjections .obj-txt small{display:block;color:var(--muted);font-size:13.5px;
+    line-height:1.45;margin-top:3px;font-weight:600}
+  #btnToggleObjections .obj-chev{flex:none;width:44px;height:44px;border-radius:12px;
+    background:var(--yellow);color:#231a00;font-size:24px;font-weight:900;line-height:1;
+    display:flex;align-items:center;justify-content:center;transition:transform .18s ease}
+  #btnToggleObjections[aria-expanded=true] .obj-chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion:reduce){#btnToggleObjections .obj-chev{transition:none}}
+  #objectionsPanel{padding:14px 8px 8px}
+  #objectionsPanel .hint{margin-bottom:10px}
+  #btnCloseObjections{width:100%;margin-top:14px;min-height:52px}
+
   /* ---------- calibração de voz ---------- */
   .calib{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(3,17,36,.4)}
   .calib .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -200,6 +220,56 @@
   .calib-progress i{display:block;height:100%;width:0;background:var(--yellow);border-radius:999px;transition:width .12s linear}
   .live-who{font-size:13.5px;font-weight:800;color:var(--muted)}
   .live-who b{color:var(--yellow2)}
+
+  /* ---------- quem esta falando: bem no meio, bem grande ---------- */
+  .who-banner{text-align:center;padding:24px 18px 20px;margin-bottom:16px}
+  .who-kicker{margin:0;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .who-name{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;
+    font-size:clamp(36px,7vw,60px);margin:8px 0 6px;color:var(--faint);overflow-wrap:anywhere}
+  .who-banner[data-who=robson] .who-name{color:var(--yellow)}
+  .who-banner[data-who=cliente] .who-name{color:#7db4ff}
+  .who-banner[data-who=ouvindo] .who-name{color:var(--ink)}
+  .who-banner[data-who=calib] .who-name{color:var(--yellow2)}
+  .who-sub{margin:0 auto;color:var(--muted);font-size:15.5px;line-height:1.5;max-width:640px}
+  .who-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+  .who-pill{border:2px solid var(--line);border-radius:999px;padding:10px 22px;min-height:48px;
+    display:inline-flex;align-items:center;font-family:Archivo,sans-serif;font-weight:800;font-size:16px;
+    color:var(--faint);background:rgba(3,17,36,.45);max-width:100%;overflow-wrap:anywhere}
+  .who-pill.active#whoPillRobson{background:var(--yellow);border-color:var(--yellow);color:#231a00}
+  .who-pill.active#whoPillCliente{background:#3b82f6;border-color:#3b82f6;color:#fff}
+  .who-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;
+    max-width:520px;margin:14px auto 0}
+  .who-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--yellow);transition:width .25s ease}
+  .who-banner[data-who=cliente] .who-bar i{background:#3b82f6}
+  @media (prefers-reduced-motion:reduce){.who-bar i{transition:none}}
+  .who-banner .speaker{justify-content:center;margin-top:18px}
+  .who-banner .auto{margin-left:0}
+
+  /* ---------- instrucoes em campos clicaveis (fechados) ---------- */
+  .collapse-card{padding:10px}
+  .collapse-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+    border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);
+    border-radius:14px;padding:13px 16px;min-height:64px}
+  .collapse-btn:hover{background:rgba(255,255,255,.11)}
+  .collapse-btn .cb-txt{flex:1;min-width:0}
+  .collapse-btn .cb-txt b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-size:18px;line-height:1.25}
+  .collapse-btn .cb-txt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px;font-weight:600}
+  .collapse-btn .cb-chev{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,194,28,.18);
+    border:1px solid rgba(255,194,28,.55);color:var(--yellow2);font-size:23px;font-weight:900;line-height:1;
+    display:flex;align-items:center;justify-content:center;transition:transform .18s ease}
+  .collapse-btn[aria-expanded=true] .cb-chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion:reduce){.collapse-btn .cb-chev{transition:none}}
+  .collapse-btn.small{width:auto;min-height:46px;padding:9px 14px;border-radius:999px;margin-top:12px}
+  .collapse-btn.small .cb-txt b{font-family:"Public Sans",sans-serif;font-size:14px;font-weight:800}
+  .collapse-btn.small .cb-chev{width:30px;height:30px;border-radius:999px;font-size:17px}
+  .collapse-panel{padding:14px 6px 6px}
+  .collapse-panel .hint{margin-bottom:0}
+  .calib .collapse-panel p{flex:none}
+  .calib-help p + p{margin-top:10px}
+  .client-box .collapse-panel{padding-top:16px}
+  .send-warn-short{font-size:15px;line-height:1.5;font-weight:700;margin:14px 0;
+    background:rgba(255,194,28,.13);border:1px solid rgba(255,194,28,.65);border-radius:14px;padding:12px 15px}
+  .send-warn-short b{color:var(--yellow2)}
   .entry{cursor:pointer;border-radius:10px;padding-left:6px;padding-right:6px}
   .entry:hover{background:rgba(255,255,255,.05)}
   .entry .conf{display:block;color:var(--faint);font-size:11.5px;margin-top:2px}
@@ -317,10 +387,6 @@
   .report-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
   .report-head .controls{margin-top:0}
   .report-empty{color:var(--muted);line-height:1.6;margin:12px 0 0;font-size:15px}
-  .report-auto{margin-top:12px;border:1px solid rgba(255,194,28,.45);background:rgba(255,194,28,.1);
-    border-radius:14px;padding:12px 14px;line-height:1.5;font-size:15px;font-weight:800}
-  .report-auto.done{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.14)}
-  .report-auto.empty{border-color:rgba(255,107,94,.6);background:rgba(255,107,94,.12)}
   .report-score{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:16px;
     background:rgba(3,17,36,.55);border:1px solid var(--line);border-radius:16px;padding:18px}
   .report-pct{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(54px,9vw,76px);line-height:.95;letter-spacing:-.03em;min-width:150px}
@@ -368,33 +434,6 @@
     border-radius:999px;padding:12px 20px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;
     transition:opacity .2s,transform .2s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* ---------- tela limpa: instruções recolhidas (31/12) ---------- */
-  details.help{margin:0}
-  details.help>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    min-height:56px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);
-    font-family:Archivo,sans-serif;font-weight:800;font-size:16.5px;line-height:1.3}
-  details.help>summary::-webkit-details-marker{display:none}
-  details.help>summary::after{content:"▾";flex:none;width:38px;height:38px;border-radius:10px;background:var(--yellow);color:#231a00;
-    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
-  details.help[open]>summary::after{content:"▴"}
-  details.help .help-body{padding:14px 4px 2px}
-  .client-box{padding:10px}
-  .client-actions{margin-top:10px}
-  .live-who{display:block;text-align:center;margin:16px 0 0!important;padding:16px 14px;border-radius:16px;
-    background:rgba(34,197,94,.14);border:2px solid rgba(34,197,94,.55);font-size:clamp(18px,4.6vw,23px);line-height:1.35;color:var(--ink)}
-  .live-who b{color:#9fe8b8}
-  @media (max-width:900px){
-    .wrap{padding:12px 12px 36px}
-    .top{margin-bottom:10px}.top .sub{display:none}
-    .grid{display:flex;flex-direction:column;gap:14px}
-    .grid>div{display:contents}
-    .card{padding:14px}
-    #listenCard{order:1}#tempCard{order:2}#suggestCard{order:3}#reportCard{order:4}#sessionCard{order:5}
-    #calibCard{order:6}#objectionsCard{order:7}#howCard{order:8}
-    .transcript{min-height:150px;max-height:38vh}
-    .temp-score{font-size:44px;min-width:104px}
-  }
 </style>
 </head>
 <body>
@@ -403,15 +442,37 @@
   <div class="top">
     <div>
       <h1>Live <span class="y">Coach</span></h1>
-      <p class="sub">Róbson Paullo · CRECI-GO 39673 · Águas Lindas de Goiás — escuta do atendimento com sugestão de resposta na hora.</p>
+      <p class="sub">Escuta do atendimento com sugestão de resposta na hora.</p>
     </div>
     <div class="status" id="statusPill" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Pronto para escutar</span></div>
   </div>
 
+  <section class="card who-banner" id="liveWho" data-who="idle" aria-label="Quem está falando agora">
+    <p class="who-kicker">Quem está falando agora</p>
+    <p class="who-name" id="liveWhoName" aria-live="polite">—</p>
+    <p class="who-sub" id="liveWhoSub">Ative a escuta para detectar quem está falando.</p>
+    <div class="who-pills" aria-hidden="true">
+      <span class="who-pill" id="whoPillRobson">Robson, corretor</span>
+      <span class="who-pill" id="whoPillCliente">Cliente</span>
+    </div>
+    <div class="who-bar" aria-hidden="true"><i id="liveWhoBar"></i></div>
+    <div class="speaker">
+      <span class="lbl">Separar falas:</span>
+      <div class="seg" role="group" aria-label="Quem está falando">
+        <button type="button" id="spkAuto" aria-pressed="true">Automático</button>
+        <button type="button" id="spkCliente" class="cli" aria-pressed="false">Cliente</button>
+        <button type="button" id="spkRobson" aria-pressed="false">Robson, corretor</button>
+      </div>
+      <button type="button" class="auto" id="autoToggle" aria-pressed="true">
+        <span class="sw" aria-hidden="true"></span>Sugestão automática
+      </button>
+    </div>
+  </section>
+
   <div class="grid">
     <!-- ============ coluna principal ============ -->
     <div>
-      <section class="card" id="listenCard" aria-label="Escuta do atendimento">
+      <section class="card" aria-label="Escuta do atendimento">
         <div class="lead">
           <div>
             <label class="fl" for="leadName">Nome do cliente — toque na setinha para escolher</label>
@@ -431,10 +492,14 @@
 
         <p class="url-filled" id="urlFilled" hidden role="status"></p>
 
-        <div class="client-box" aria-label="Como escolher o cliente">
-          <details class="help">
-            <summary>Como escolher o cliente — jeito rápido</summary>
-            <div class="help-body">
+        <div class="client-box">
+          <button type="button" class="collapse-btn" data-collapse aria-expanded="false" aria-controls="clientHelpPanel">
+            <span class="cb-txt"><b>Cliente: escolher, importar e salvar</b>
+            <small>Fechado para liberar a tela. Toque para abrir as instruções e a lista só quando precisar.</small></span>
+            <span class="cb-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="collapse-panel" id="clientHelpPanel" hidden>
+          <h2>Como escolher o cliente — jeito rápido</h2>
           <ol class="client-steps">
             <li><b>Vindo do CRM:</b> abra esta página pelo botão do CRM e o <b>nome e o telefone já vêm preenchidos sozinhos</b>, sem digitar nada.</li>
             <li><b>Pela lista daqui:</b> toque na <b>setinha amarela ▾</b> ao lado do nome, toque no cliente e o <b>nome e o telefone preenchem sozinhos</b>.</li>
@@ -442,8 +507,6 @@
           </ol>
           <p class="client-note"><b>Para montar sua lista aqui:</b> toque em <b>Importar clientes</b>, cole <b>um cliente por linha</b>, assim: <code>Maria Silva;61 99999-9999</code> — depois toque em <b>Salvar lista</b>. A lista fica salva <b>só neste navegador, neste aparelho</b>.</p>
           <p class="client-note"><b>Aviso honesto:</b> esta página <b>não lê o CRM direto</b>, por segurança dos seus leads. Por isso, aqui a lista é a que você importar — e o preenchimento automático vem quando você abre pelo botão do CRM.</p>
-            </div>
-          </details>
           <div class="client-actions">
             <button type="button" class="btn primary" id="btnToggleImport" aria-expanded="false" aria-controls="importPanel">Importar clientes</button>
             <button type="button" class="btn" id="btnSaveCurrent">Salvar nome e telefone atuais na lista</button>
@@ -457,6 +520,7 @@
               <button type="button" class="btn danger" id="btnClearClients">Apagar lista salva</button>
             </div>
           </div>
+          </div>
         </div>
 
         <div class="listen-row">
@@ -467,51 +531,7 @@
           <div class="timer" aria-label="Duração da sessão"><b id="timer">00:00</b><span>duração</span></div>
         </div>
 
-        <div class="speaker">
-          <span class="lbl">Quem está falando:</span>
-          <div class="seg" role="group" aria-label="Quem está falando">
-            <button type="button" id="spkAuto" aria-pressed="true">Automático</button>
-            <button type="button" id="spkCliente" class="cli" aria-pressed="false">Cliente</button>
-            <button type="button" id="spkRobson" aria-pressed="false">Robson, corretor</button>
-          </div>
-          <button type="button" class="auto" id="autoToggle" aria-pressed="true">
-            <span class="sw" aria-hidden="true"></span>Sugestão automática
-          </button>
-        </div>
-        <p class="live-who" id="liveWho" style="margin:10px 0 0">Detectado agora: <b>—</b></p>
-
-
-        <div class="controls">
-          <button type="button" class="btn" id="btnPause" disabled>Pausar</button>
-          <button type="button" class="btn danger" id="btnEnd" disabled>Encerrar sessão</button>
-          <button type="button" class="btn" id="btnClear">Nova sessão</button>
-        </div>
-
-        <div class="alert err" id="alertBox" role="alert"></div>
-        <div class="alert warn" id="embedBox">
-          <b>Você está dentro da moldura do Muse.</b>
-          Se o microfone bloquear aqui, abra esta página pelo link dela em uma aba própria do Chrome ou Edge e aperte <b>Ativar escuta</b> lá — fora da moldura, a permissão que você já liberou funciona.
-        </div>
-
-        <div class="transcript" id="transcript" aria-label="Transcrição ao vivo" aria-live="polite">
-          <p class="empty" id="transcriptEmpty">Nenhuma transcrição ainda. Aperte <b>Ativar escuta</b> durante o atendimento, de preferência com a chamada no viva-voz perto do microfone do computador. Para testar, coloque um vídeo falando em português no viva-voz.</p>
-          <div id="entries"></div>
-          <div class="interim" id="interim" hidden></div>
-        </div>
-
-
-        <div class="manual">
-          <label class="fl" for="manualText">Não captou? Digite a fala e gere a sugestão</label>
-          <textarea id="manualText" rows="2" placeholder="Ex.: a parcela está alta pra mim, não tenho entrada"></textarea>
-          <div class="row">
-            <button type="button" class="btn primary" id="btnManual">Registrar fala e gerar sugestão</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" id="calibCard" aria-label="Calibração da voz">
-        <h2>Calibração da minha voz</h2>
-        <div class="calib" style="margin-top:12px" aria-label="Calibração da voz do Robson">
+        <div class="calib" aria-label="Calibração da voz do Robson">
           <div class="row">
             <p id="calibStatus">Verificando calibração da sua voz…</p>
             <button type="button" class="btn primary" id="btnCalibrate">Calibrar minha voz</button>
@@ -527,22 +547,48 @@
               <button type="button" class="btn" id="btnTestAgain">Testar de novo</button>
             </div>
           </div>
-          <details class="help" style="margin-top:12px">
-            <summary>Como calibrar e testar sua voz</summary>
-            <div class="help-body">
-          <p style="font-size:14.5px"><b>Antes de ligar:</b> calibre falando 8 segundos e depois aperte <b>Testar se reconhece minha voz</b> — a página diz na hora se reconheceu você e com quanta confiança. Calibre e use <b>nesta mesma página, neste mesmo navegador</b> (o perfil fica guardado aqui). Durante a ligação, a marcação junta <b>a semelhança da voz + o conteúdo da fala</b> (pergunta de qualificação, simulação e CRECI pesam pra Robson; objeção e resposta pessoal pesam pro cliente) e mostra o motivo em cada trecho. Se errar, <b>toque no trecho para trocar quem falou</b>: a correção ensina o perfil e vale pras próximas falas.</p>
-            </div>
-          </details>
+          <button type="button" class="collapse-btn small" data-collapse aria-expanded="false" aria-controls="calibHelpPanel">
+            <span class="cb-txt"><b>Como calibrar e testar minha voz</b></span>
+            <span class="cb-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="collapse-panel calib-help" id="calibHelpPanel" hidden>
+            <p><b>Antes de ligar:</b> calibre falando 8 segundos e depois aperte <b>Testar se reconhece minha voz</b> — a página diz na hora se reconheceu você e com quanta confiança. Calibre e use <b>nesta mesma página, neste mesmo navegador</b> (o perfil fica guardado aqui). Durante a ligação, a marcação junta <b>a semelhança da voz + o conteúdo da fala</b> (pergunta de qualificação, simulação e CRECI pesam pra Robson; objeção e resposta pessoal pesam pro cliente) e mostra o motivo em cada trecho. Se errar, <b>toque no trecho para trocar quem falou</b>: a correção ensina o perfil e vale pras próximas falas.</p>
+            <p>No <b>Automático</b>, cada trecho é marcado como <b>Robson, corretor</b> ou com o <b>nome do cliente</b> preenchido acima. A sugestão e a temperatura saem só das falas do cliente.</p>
+          </div>
         </div>
-        <details class="help" style="margin-top:12px"><summary>Como funciona o Automático</summary><div class="help-body"><p class="hint" style="margin:0">No <b>Automático</b>, cada trecho é marcado como <b>Robson, corretor</b> ou com o <b>nome do cliente</b> preenchido acima. A sugestão e a temperatura saem só das falas do cliente.</p></div></details>
+
+        <div class="controls">
+          <button type="button" class="btn" id="btnPause" disabled>Pausar</button>
+          <button type="button" class="btn danger" id="btnEnd" disabled>Encerrar sessão</button>
+          <button type="button" class="btn" id="btnClear">Nova sessão</button>
+        </div>
+
+        <div class="alert err" id="alertBox" role="alert"></div>
+        <div class="alert warn" id="embedBox">
+          <b>Você está dentro da moldura do Muse.</b>
+          Se o microfone bloquear aqui, abra esta página pelo link dela em uma aba própria do Chrome ou Edge e aperte <b>Ativar escuta</b> lá — fora da moldura, a permissão que você já liberou funciona.
+        </div>
+
+        <div class="transcript" id="transcript" aria-label="Transcrição ao vivo" aria-live="polite">
+          <p class="empty" id="transcriptEmpty">Nenhuma transcrição ainda. Aperte <b>Ativar escuta</b>, de preferência com a chamada no viva-voz perto do microfone.</p>
+          <div id="entries"></div>
+          <div class="interim" id="interim" hidden></div>
+        </div>
+
+        <div class="manual">
+          <label class="fl" for="manualText">Não captou? Digite a fala e gere a sugestão</label>
+          <textarea id="manualText" rows="2" placeholder="Ex.: a parcela está alta pra mim, não tenho entrada"></textarea>
+          <div class="row">
+            <button type="button" class="btn primary" id="btnManual">Registrar fala e gerar sugestão</button>
+          </div>
+        </div>
       </section>
 
       <section class="card report" id="reportCard" aria-label="Resumo e pontuação do atendimento">
         <div class="report-head">
           <div>
             <h2 id="reportTitle" tabindex="-1">Resumo e pontuação do atendimento</h2>
-            <div class="report-auto" id="reportAutoStatus" role="status" aria-live="polite">Automático: ao tocar em <b>Encerrar sessão</b>, o resumo e a pontuação são gerados sozinhos aqui.</div>
-            <details class="help" style="margin-top:10px"><summary>O que entra no resumo</summary><div class="help-body"><p class="hint" style="margin-bottom:0">Ao encerrar a sessão, aqui aparece o resumo do atendimento: o que o cliente estava buscando, se as dúvidas dele foram sanadas, em quais etapas o corretor poderia ter avançado mais e a pontuação das técnicas. O resumo vai junto no envio para o CRM. Se não houver fala registrada, a tela mostra isso claramente e não inventa pontuação.</p></div></details>
+            <p class="hint" style="margin-bottom:0">Gera sozinho ao encerrar a sessão — ou agora, no botão ao lado. Vai junto no envio para o CRM.</p>
           </div>
           <div class="controls">
             <button type="button" class="btn primary" id="btnReport">Gerar resumo agora</button>
@@ -550,23 +596,27 @@
           </div>
         </div>
         <div id="reportBody" aria-live="polite">
-          <p class="report-empty">Nenhum resumo gerado ainda. Conduza o atendimento com a escuta ligada — ou digite as falas — e aperte <b>Encerrar sessão</b>: o resumo e a pontuação são gerados na hora, a partir do que foi falado na conversa. Você também pode gerar antes, para conferir no meio do atendimento.</p>
+          <p class="report-empty">Nenhum resumo ainda. Ao apertar <b>Encerrar sessão</b>, o resumo e a pontuação aparecem aqui automaticamente.</p>
         </div>
       </section>
 
       <section class="card" id="sessionCard" aria-label="Enviar sessão para o CRM">
-        <details class="help">
-          <summary>Ao encerrar: como enviar para o CRM</summary>
-          <div class="help-body">
+        <h2>Ao encerrar: enviar para o CRM</h2>
+        <button type="button" class="collapse-btn" data-collapse aria-expanded="false" aria-controls="sendHelpPanel">
+          <span class="cb-txt"><b>Como enviar para o CRM</b>
+          <small>Passo a passo fechado para liberar a tela. Toque para abrir só quando for enviar.</small></span>
+          <span class="cb-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-panel" id="sendHelpPanel" hidden>
         <ol class="send-steps">
           <li><span class="n" aria-hidden="true">1</span><span>Toque no <b>botão verde grande</b> abaixo. Ele <b>copia a sessão completa sozinho</b> — com o <b>resumo e a pontuação do atendimento</b> — e <b>abre o Muse</b>.</span></li>
           <li><span class="n" aria-hidden="true">2</span><span>No chat do Muse, <b>cole</b> (segure o dedo e toque em <b>Colar</b>, ou aperte <b>Ctrl+V</b>) e <b>envie</b>.</span></li>
           <li><span class="n" aria-hidden="true">3</span><span>Pronto: o <b>Rafa lança no CRM</b>, na ficha do lead, e reinicia o follow-up.</span></li>
         </ol>
         <p class="send-warn">Atenção: esta página <b>não grava direto no CRM</b>. Se você não colar no chat do Muse e enviar, <b>nada entra no CRM</b> e a sessão se perde ao fechar esta aba.</p>
-          </div>
-        </details>
-        <button type="button" id="btnSendCrm" style="margin-top:14px">
+        </div>
+        <p class="send-warn-short">Esta página <b>não grava direto no CRM</b>: sem colar no chat do Muse e enviar, <b>nada entra no CRM</b>.</p>
+        <button type="button" id="btnSendCrm">
           <span class="big" id="btnSendCrmBig">Enviar sessão para o CRM</span>
           <span class="small" id="btnSendCrmSmall">Um toque: copia tudo e abre o Muse — aí é só colar e enviar</span>
         </button>
@@ -594,9 +644,15 @@
 
     <!-- ============ temperatura + sugestão ============ -->
     <div>
-      <section class="card" id="tempCard" aria-label="Temperatura do cliente">
+      <section class="card" aria-label="Temperatura do cliente">
         <h2 id="tempTitle">Temperatura do cliente</h2>
-        <details class="help" style="margin-top:10px"><summary>Como a temperatura é calculada</summary><div class="help-body"><p class="hint" style="margin-bottom:0">Atualiza a cada fala do cliente, com os motivos ligados às frases dele e pelo SPIN Selling: Situação, Problema, Implicação e Necessidade.</p></div></details>
+        <button type="button" class="collapse-btn small" data-collapse aria-expanded="false" aria-controls="tempHelpPanel" style="margin-top:8px">
+          <span class="cb-txt"><b>Como a temperatura é calculada</b></span>
+          <span class="cb-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-panel" id="tempHelpPanel" hidden>
+          <p class="hint">Atualiza a cada fala do cliente, com os motivos ligados às frases dele e pelo SPIN Selling: Situação, Problema, Implicação e Necessidade.</p>
+        </div>
         <div class="temp-head">
           <div class="temp-score"><span id="tempScore">—</span><small>/100</small></div>
           <div>
@@ -631,15 +687,21 @@
         </div>
       </section>
 
-      <section class="card suggest" id="suggestCard" aria-label="Sugestão de resposta">
+      <section class="card suggest" aria-label="Sugestão de resposta">
         <h2>Sugestão de resposta</h2>
-        <details class="help" style="margin-top:10px"><summary>Como a sugestão é montada</summary><div class="help-body"><p class="hint" style="margin-bottom:0">A objeção é nomeada a partir da frase exata dele, com a etapa SPIN e <b>3 opções de fala</b> para você escolher. Valores só parcela a partir de R$ 599 e subsídio de até R$ 105 mil, sujeito à análise.</p></div></details>
+        <button type="button" class="collapse-btn small" data-collapse aria-expanded="false" aria-controls="suggestHelpPanel" style="margin-top:8px">
+          <span class="cb-txt"><b>Como a sugestão funciona</b></span>
+          <span class="cb-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-panel" id="suggestHelpPanel" hidden>
+          <p class="hint">A objeção é nomeada a partir da frase exata dele, com a etapa SPIN e <b>3 opções de fala</b> para você escolher. Valores só parcela a partir de R$ 599 e subsídio de até R$ 105 mil, sujeito à análise.</p>
+        </div>
         <div class="tags" id="suggestTags" hidden>
           <span class="tag obj" id="tagObjection"></span>
           <span class="tag tech" id="tagTechnique"></span>
           <span class="tag" id="tagAlso" hidden></span>
         </div>
-        <p class="quote none" id="suggestText" aria-live="polite">Quando o cliente falar, a resposta sugerida aparece aqui. Você também pode tocar em uma objeção abaixo para treinar ou responder rápido.</p>
+        <p class="quote none" id="suggestText" aria-live="polite">Quando o cliente falar, a resposta sugerida aparece aqui. Você também pode abrir <b>Objeções rápidas</b> abaixo e tocar numa objeção para treinar ou responder rápido.</p>
         <div class="options" id="suggestOptions" hidden></div>
         <p class="next" id="suggestNext" hidden></p>
         <p class="heard" id="suggestHeard" hidden></p>
@@ -650,16 +712,28 @@
         <p class="heard" id="whatsHint">Preencha o telefone do lead para abrir o WhatsApp já com a sugestão escrita.</p>
       </section>
 
-      <section class="card" id="objectionsCard" aria-label="Objeções rápidas">
-        <h2>Objeções rápidas</h2>
-        <details class="help" style="margin-top:10px"><summary>Como usar as objeções rápidas</summary><div class="help-body"><p class="hint" style="margin-bottom:0">Toque na objeção que o cliente levantou e as 3 opções de fala aparecem na hora, mesmo sem a escuta captar.</p></div></details>
-        <div class="chips" id="chips"></div>
+      <section class="card objections-card" aria-label="Objeções rápidas">
+        <button type="button" id="btnToggleObjections" aria-expanded="false" aria-controls="objectionsPanel">
+          <span class="obj-txt">
+            <b>Objeções rápidas</b>
+            <small id="objectionsToggleHint">Fechado para liberar espaço na tela. Toque para abrir quando travar numa objeção.</small>
+          </span>
+          <span class="obj-chev" aria-hidden="true">▾</span>
+        </button>
+        <div id="objectionsPanel" hidden>
+          <p class="hint">Toque na objeção que o cliente levantou e as 3 opções de fala aparecem na hora na Sugestão de resposta, mesmo sem a escuta captar. Ao tocar, esta lista fecha sozinha para liberar a tela.</p>
+          <div class="chips" id="chips"></div>
+          <button type="button" class="btn" id="btnCloseObjections">Fechar objeções rápidas</button>
+        </div>
       </section>
 
-      <section class="card" id="howCard" aria-label="Como usar bem">
-        <details class="help">
-          <summary>Como usar bem</summary>
-          <div class="help-body">
+      <section class="card collapse-card" aria-label="Como usar bem">
+        <button type="button" class="collapse-btn" data-collapse aria-expanded="false" aria-controls="howHelpPanel">
+          <span class="cb-txt"><b>Como usar bem</b>
+          <small>Dicas de uso fechadas para liberar a tela. Toque para abrir só quando precisar.</small></span>
+          <span class="cb-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-panel" id="howHelpPanel" hidden>
         <ul class="tips">
           <li><b>Viva-voz ouve os dois lados:</b> o microfone do computador capta você e o cliente saindo da caixa de som.</li>
           <li><b>De fone, ouve só você:</b> a voz do cliente fica no seu ouvido e não chega ao microfone. Nas objeções, repita o resumo do que ele disse ou volte pro viva-voz.</li>
@@ -668,14 +742,12 @@
           <li>Valores da sugestão são só o padrão: <b>parcela a partir de R$ 599</b> e <b>subsídio de até R$ 105 mil</b>, sempre sujeito à análise.</li>
           <li>Ao apertar <b>Encerrar sessão</b>, o <b>resumo e a pontuação do atendimento</b> aparecem na tela: o que o cliente buscava, dúvidas sanadas ou em aberto, nota por etapa e onde dava para avançar mais. Serve para você e para avaliar o atendimento de um colaborador.</li>
         </ul>
-          </div>
-        </details>
+        </div>
       </section>
     </div>
   </div>
 
-  <p class="foot">Live Coach do Róbson Paullo · CRECI-GO 39673 · Águas Lindas de Goiás e Entorno do DF<br>
-  A transcrição acontece no seu navegador.</p>
+  <p class="foot">Live Coach do Róbson Paullo · CRECI-GO 39673 · Águas Lindas de Goiás e Entorno do DF</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -909,7 +981,6 @@
   var entries = [], suggestions = [], tempExtraTexts = [];
   var autoSuggest = true;
   var listening = false, paused = false, ended = false, wantListening = false;
-  var endingSession = false, reportAutoAt = null;
   var elapsedBase = 0, startedAt = null, timerId = null;
   var lastError = null, restartCount = 0, restartWindow = 0;
   var embedded = false;
@@ -943,8 +1014,7 @@
       : paused ? "Retomar escuta" : ended ? "Ativar escuta de novo" : "Ativar escuta";
     $("btnPause").disabled = !listening && !paused;
     $("btnPause").textContent = paused ? "Retomar" : "Pausar";
-    $("btnEnd").disabled = endingSession || ended ||
-      (!listening && !paused && entries.length === 0 && elapsedBase === 0 && !startedAt);
+    $("btnEnd").disabled = !listening && !paused && entries.length === 0;
   }
   function clientDisplayName(){
     var n = ($("leadName").value || "").trim();
@@ -972,6 +1042,7 @@
       if(who) who.textContent = speakerLabel(e.speaker);
     });
     $("tempTitle").textContent = "Temperatura de " + clientDisplayName();
+    $("whoPillCliente").textContent = clientDisplayName();
   }
 
   /* ============ identificação de voz + conteúdo ============
@@ -1015,15 +1086,12 @@
     if(msg){ el.innerHTML = msg; }
     else if(voiceProfile){
       var d = voiceProfile.savedAt ? new Date(voiceProfile.savedAt) : null;
-      el.innerHTML = "<b>Sua voz está calibrada e salva neste navegador</b>" +
+      el.innerHTML = "<b>Sua voz está calibrada</b> neste navegador" +
         (d ? " (" + d.toLocaleDateString("pt-BR") + " às " +
           d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + ")" : "") +
-        " · altura média da voz ≈ " + profilePitchHz(voiceProfile) + " Hz · " +
-        (voiceProfile.frames || "?") + " amostras" +
-        (voiceProfile.reinforcements ? " · reforçado " + voiceProfile.reinforcements + "x pelas suas correções" : "") +
-        ". Antes de ligar, aperte <b>Testar se reconhece minha voz</b> e confira o veredito. Recalibre se trocar de microfone, de ambiente ou de página.";
+        " · ≈ " + profilePitchHz(voiceProfile) + " Hz. Antes de ligar, faça o teste de reconhecimento.";
     } else {
-      el.innerHTML = "<span class=\"warn-txt\"><b>Sem calibração, a página não sabe quem é você:</b></span> ela só usa pistas do conteúdo da fala. Antes do atendimento, aperte <b>Calibrar minha voz</b>, fale 8 segundos do jeito que você atende e depois faça o teste guiado.";
+      el.innerHTML = "<span class=\"warn-txt\"><b>Sem calibração, a página não sabe quem é você.</b></span> Calibre falando 8 segundos e depois teste.";
     }
     $("btnDeleteProfile").hidden = !voiceProfile;
     $("btnCalibrate").textContent = calibrating ? "Cancelar calibração"
@@ -1150,31 +1218,53 @@
     var seg = currentSegment; currentSegment = [];
     return seg;
   }
+  function setWho(state, name, sub, sim){
+    $("liveWho").setAttribute("data-who", state);
+    var nameEl = $("liveWhoName");
+    if(nameEl.textContent !== name) nameEl.textContent = name;
+    $("liveWhoSub").textContent = sub;
+    $("whoPillCliente").textContent = clientDisplayName();
+    $("whoPillRobson").classList.toggle("active", state === "robson");
+    $("whoPillCliente").classList.toggle("active", state === "cliente");
+    $("liveWhoBar").style.width =
+      (typeof sim === "number" ? Math.max(0, Math.min(100, sim)) : 0) + "%";
+  }
   function updateLiveWho(){
-    var el = $("liveWho");
-    if(calibrating){ el.innerHTML = "Calibrando: <b>continue falando, sem parar…</b>"; return; }
-    if(testing){ el.innerHTML = "Testando: <b>fale uma frase do seu atendimento…</b>"; return; }
-    if(!listening || paused){ el.innerHTML = "Detectado agora: <b>—</b>"; return; }
+    if(calibrating){ setWho("calib", "Calibrando sua voz", "Continue falando, sem parar…"); return; }
+    if(testing){ setWho("calib", "Testando sua voz", "Fale uma frase do seu atendimento…"); return; }
+    if(!listening || paused){
+      if(ended) setWho("idle", "Sessão encerrada",
+        "Resumo e pontuação gerados abaixo. Confira e depois envie a sessão para o CRM.");
+      else if(paused) setWho("idle", "Escuta pausada",
+        "Retome a escuta para voltar a detectar quem está falando.");
+      else setWho("idle", "—", "Ative a escuta para detectar quem está falando.");
+      return;
+    }
     if(speakerMode !== "auto"){
-      el.innerHTML = "Marcação manual forçada: <b>" + escHtml(speakerLabel(speakerMode)) + "</b> (volte ao Automático para separar pela voz e pelo conteúdo)";
+      setWho(speakerMode, speakerLabel(speakerMode),
+        "Marcação manual forçada — volte ao Automático para separar pela voz e pelo conteúdo.");
       return;
     }
     if(!voiceProfile){
-      el.innerHTML = "Detectado agora: <b>sem calibração — separando só pelo conteúdo da fala</b>";
+      setWho("ouvindo", "Ouvindo…",
+        "Sem calibração: separando só pelo conteúdo da fala. Calibre sua voz para detectar quem fala.");
       return;
     }
     if(micAnalysisFailed){
-      el.innerHTML = "Detectado agora: <b>análise de voz indisponível — separando só pelo conteúdo</b>";
+      setWho("ouvindo", "Ouvindo…",
+        "Análise de voz indisponível: separando só pelo conteúdo da fala.");
       return;
     }
     var seg = currentSegment.length >= 4 ? currentSegment
       : (pendingSegments.length ? pendingSegments[pendingSegments.length - 1].frames : currentSegment);
     if(seg && seg.length >= 4){
       var sim = voiceSimilarity(aggregateFrames(seg));
-      el.innerHTML = "Detectado agora: <b>" + (sim >= 50 ? "Robson, corretor" : escHtml(clientDisplayName())) +
-        "</b> · voz " + sim + "% parecida com a sua";
+      if(sim >= 50) setWho("robson", "Robson, corretor",
+        "Voz " + sim + "% parecida com a sua calibrada.", sim);
+      else setWho("cliente", clientDisplayName(),
+        "Voz só " + sim + "% parecida com a sua — é o cliente falando.", sim);
     } else {
-      el.innerHTML = "Detectado agora: <b>ouvindo…</b>";
+      setWho("ouvindo", "Ouvindo…", "Aguardando uma fala para identificar quem está falando.");
     }
   }
 
@@ -1818,7 +1908,7 @@
     $("suggestOptions").hidden = true;
     var q = $("suggestText");
     q.classList.add("none");
-    q.textContent = "Quando o cliente falar, a objeção nomeada e 3 opções de fala aparecem aqui. Você também pode tocar em uma objeção abaixo para treinar ou responder rápido.";
+    q.textContent = "Quando o cliente falar, a objeção nomeada e 3 opções de fala aparecem aqui. Você também pode abrir Objeções rápidas abaixo e tocar numa objeção para treinar ou responder rápido.";
     $("suggestNext").hidden = true; $("suggestHeard").hidden = true;
     $("btnCopySuggest").disabled = true;
     updateWhats();
@@ -1840,11 +1930,41 @@
   }
   $("leadPhone").addEventListener("input", updateWhats);
 
+  /* instruções em campos clicáveis: fechadas, abrem só no toque */
+  document.querySelectorAll("[data-collapse]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = $(btn.getAttribute("aria-controls"));
+      if(!panel) return;
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* objeções rápidas: ocultas por padrão, abrem só no toque */
+  var btnToggleObjections = $("btnToggleObjections");
+  var objectionsPanel = $("objectionsPanel");
+  function setObjectionsOpen(open){
+    objectionsPanel.hidden = !open;
+    btnToggleObjections.setAttribute("aria-expanded", open ? "true" : "false");
+    $("objectionsToggleHint").textContent = open
+      ? "Aberto. Toque aqui de novo para fechar e liberar espaço na tela."
+      : "Fechado para liberar espaço na tela. Toque para abrir quando travar numa objeção.";
+  }
+  btnToggleObjections.addEventListener("click", function(){
+    setObjectionsOpen(objectionsPanel.hidden);
+  });
+  $("btnCloseObjections").addEventListener("click", function(){
+    setObjectionsOpen(false);
+    btnToggleObjections.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
   var chipsBox = $("chips");
   LIB.forEach(function(item){
     var b = document.createElement("button");
     b.type = "button"; b.className = "chip"; b.textContent = item.label;
     b.addEventListener("click", function(){
+      setObjectionsOpen(false);
       tempExtraTexts.push(item.label);
       renderTemperature();
       suggest(item.label, "objeção rápida tocada na tela");
@@ -1936,7 +2056,7 @@
           showError("A escuta foi bloqueada pela moldura do Muse, não pela sua permissão.",
             "O microfone pode já estar permitido no Chrome, mas a janela incorporada não libera o microfone para esta tela. " +
             "Erro do navegador: <code>" + err + "</code>. Abra esta página pelo link dela em uma aba própria do Chrome ou Edge, calibre e teste sua voz lá e aperte <b>Ativar escuta</b>. " +
-            "Enquanto isso, digite a fala do cliente aqui embaixo ou toque numa objeção rápida.");
+            "Enquanto isso, digite a fala do cliente aqui embaixo ou abra Objeções rápidas e toque numa objeção.");
         } else {
           showError("Permissão do microfone negada neste navegador.",
             "Erro do navegador: <code>" + err + "</code>. Clique no ícone de ajustes ao lado do endereço do site, abra <b>Configurações do site</b>, " +
@@ -1991,12 +2111,11 @@
       setStatus("erro", "Navegador sem reconhecimento de voz");
       showError("Este navegador não tem reconhecimento de voz.",
         "Abra esta página no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> do computador e aperte <b>Ativar escuta</b> lá. " +
-        "Enquanto isso, digite a fala do cliente aqui embaixo ou toque numa objeção rápida.");
+        "Enquanto isso, digite a fala do cliente aqui embaixo ou abra Objeções rápidas e toque numa objeção.");
       return;
     }
     if(!rec) buildRec();
-    ended = false; endingSession = false; reportAutoAt = null;
-    paused = false; wantListening = true; listening = true;
+    ended = false; paused = false; wantListening = true; listening = true;
     currentSegment = []; pendingSegments = [];
     ensureMicAnalysis().then(function(){ updateLiveWho(); }).catch(function(){ updateLiveWho(); });
     try { rec.start(); } catch(e){}
@@ -2016,55 +2135,20 @@
     setStatus("pausado", "Escuta pausada");
     refreshButtons(); updateLiveWho();
   }
-  function setReportAutoStatus(kind, html){
-    var box = $("reportAutoStatus");
-    if(!box) return;
-    box.className = "report-auto" + (kind ? " " + kind : "");
-    box.innerHTML = html;
-  }
-  function finishEndSession(){
-    endingSession = false;
-    renderTemperature();
-    reportGenerated = true;
-    reportAutoAt = new Date();
-    var r = renderReport();
-    var hora = reportAutoAt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-    if(entries.length === 0){
-      setReportAutoStatus("empty",
-        "Sessão encerrada às <b>" + hora + "</b> — <b>não teve fala registrada</b>, então não há resumo nem pontuação para inventar. Se quiser, ative a escuta de novo ou digite as falas e gere o resumo.");
-      setStatus("", "Sessão encerrada — sem fala registrada, sem pontuação");
-      toast("Sessão encerrada. Não teve fala registrada, então não gerei pontuação.");
-    } else if(r.pct === null){
-      setReportAutoStatus("empty",
-        "Resumo gerado <b>automaticamente ao encerrar</b>, às <b>" + hora + "</b> — mas <b>sem base para pontuar</b>: confira o motivo abaixo. Nada foi inventado.");
-      setStatus("", "Sessão encerrada — resumo automático pronto, sem base para pontuar");
-      toast("Resumo automático pronto, mas sem base para pontuar. Confira o motivo e depois envie para o CRM.");
-    } else {
-      setReportAutoStatus("done",
-        "Resumo e pontuação gerados <b>automaticamente ao encerrar</b>, às <b>" + hora + "</b>: <b>" +
-        r.pct + "% — " + r.classification + "</b>. Já está pronto para enviar ao CRM.");
-      setStatus("", "Sessão encerrada — resumo automático pronto, depois envie para o CRM");
-      toast("Sessão encerrada. Resumo e pontuação gerados automaticamente — confira e depois toque em Enviar sessão para o CRM.");
-    }
-    refreshButtons();
-    $("btnSendCrm").classList.add("ready");
-    $("reportCard").scrollIntoView({behavior:"smooth", block:"start"});
-    setTimeout(function(){ $("reportTitle").focus({preventScroll:true}); }, 650);
-  }
   function endSession(){
-    if(endingSession || ended) return;
-    endingSession = true;
     ended = true; paused = false; wantListening = false; listening = false;
     if(rec){ try { rec.stop(); } catch(e){} }
     if(!calibrating && !testing) stopMicAnalysis();
     stopTimer();
-    setStatus("", "Encerrando sessão — gerando resumo e pontuação automaticamente…");
-    setReportAutoStatus("", "Encerramento identificado. <b>Gerando o resumo e a pontuação automaticamente…</b>");
-    refreshButtons();
-    /* Pequena espera para a última fala final do reconhecimento entrar
-       antes de pontuar; fala que chegar depois também atualiza o resumo,
-       porque reportGenerated fica ligado ao final deste processo. */
-    setTimeout(finishEndSession, 800);
+    renderTemperature();
+    reportGenerated = true;
+    renderReport();
+    setStatus("", "Sessão encerrada — resumo pronto, depois envie para o CRM");
+    refreshButtons(); updateLiveWho();
+    $("btnSendCrm").classList.add("ready");
+    toast("Sessão encerrada. Resumo e pontuação prontos — confira e depois toque em Enviar sessão para o CRM.");
+    $("reportCard").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(function(){ $("reportTitle").focus({preventScroll:true}); }, 650);
   }
   $("btnListen").addEventListener("click", function(){
     if(listening && !paused) pauseListening(); else startListening();
@@ -2086,8 +2170,7 @@
     }
     clearTimeout(clearTimer); clearArmed = false;
     this.textContent = "Nova sessão";
-    ended = false; endingSession = false; reportAutoAt = null;
-    paused = false; wantListening = false; listening = false;
+    ended = false; paused = false; wantListening = false; listening = false;
     if(rec){ try { rec.stop(); } catch(e){} }
     if(!calibrating && !testing) stopMicAnalysis();
     stopTimer(); elapsedBase = 0; tick();
@@ -2628,22 +2711,9 @@
   }
   function renderReport(){
     var r = computeReport();
-    if(reportAutoAt){
-      var horaAuto = reportAutoAt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-      if(entries.length === 0)
-        setReportAutoStatus("empty",
-          "Sessão encerrada às <b>" + horaAuto + "</b> — <b>não teve fala registrada</b>, então não há resumo nem pontuação para inventar.");
-      else if(r.pct === null)
-        setReportAutoStatus("empty",
-          "Resumo gerado <b>automaticamente ao encerrar</b>, às <b>" + horaAuto + "</b> — mas <b>sem base para pontuar</b>: confira o motivo abaixo. Nada foi inventado.");
-      else
-        setReportAutoStatus("done",
-          "Resumo e pontuação gerados <b>automaticamente ao encerrar</b>, às <b>" + horaAuto + "</b>: <b>" +
-          r.pct + "% — " + r.classification + "</b>. Já está pronto para enviar ao CRM.");
-    }
     var name = ($("leadName").value || "").trim();
     $("reportTitle").textContent = "Resumo e pontuação do atendimento" + (name ? " — " + name : "");
-    $("btnReport").textContent = "Atualizar resumo";
+    $("btnReport").textContent = "Gerar resumo agora";
     $("btnCopyReport").disabled = entries.length === 0;
     var body = $("reportBody");
     body.innerHTML = "";
@@ -2779,28 +2849,17 @@
   }
   function resetReport(){
     reportGenerated = false;
-    reportAutoAt = null;
-    setReportAutoStatus("", "Automático: ao tocar em <b>Encerrar sessão</b>, o resumo e a pontuação são gerados sozinhos aqui.");
     $("reportTitle").textContent = "Resumo e pontuação do atendimento";
     $("btnReport").textContent = "Gerar resumo agora";
     $("btnCopyReport").disabled = true;
     var body = $("reportBody");
     body.innerHTML = "";
     body.appendChild(reportEl("p", "report-empty",
-      "Nenhum resumo gerado ainda. Conduza o atendimento com a escuta ligada — ou digite as falas — e aperte Encerrar sessão: o resumo e a pontuação são gerados na hora, a partir do que foi falado na conversa. Você também pode gerar antes, para conferir no meio do atendimento."));
+      "Nenhum resumo ainda. Ao apertar Encerrar sessão, o resumo e a pontuação aparecem aqui automaticamente."));
   }
   $("btnReport").addEventListener("click", function(){
-    var wasAuto = !!reportAutoAt;
     reportGenerated = true;
     var r = renderReport();
-    if(!wasAuto){
-      if(entries.length === 0)
-        setReportAutoStatus("empty", "Resumo pedido agora — <b>não teve fala registrada</b>, então não há pontuação para inventar. Ao encerrar uma sessão com falas, ele é gerado automaticamente.");
-      else if(r.pct === null)
-        setReportAutoStatus("empty", "Resumo gerado agora — <b>sem base para pontuar</b>: confira o motivo abaixo. Ao encerrar a sessão, ele também é gerado automaticamente.");
-      else
-        setReportAutoStatus("done", "Resumo gerado agora: <b>" + r.pct + "% — " + r.classification + "</b>. Ao encerrar a sessão, ele é atualizado automaticamente.");
-    }
     toast(r.pct === null
       ? "Resumo gerado, mas sem base para pontuar ainda — confira o motivo na tela."
       : "Resumo pronto: " + r.pct + "% — " + r.classification + ". Ele vai junto no envio para o CRM.");
@@ -2874,9 +2933,6 @@
     lines.push("Próxima pergunta SPIN específica: " + t.question);
     lines.push("Próxima ação sugerida: " + t.action);
     lines.push("");
-    if(reportAutoAt)
-      lines.push("Resumo e pontuação gerados automaticamente ao encerrar a sessão, às " +
-        reportAutoAt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) + ".");
     reportTextLines(computeReport()).forEach(function(l){ lines.push(l); });
     lines.push("");
     lines.push("Transcrição marcada (Robson, corretor x " + (name || "Cliente") + "), com o motivo de cada marcação:");
